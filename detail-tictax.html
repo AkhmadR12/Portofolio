@@ -1,0 +1,1441 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Tictax is a full-stack online ticketing platform for event discovery, ticket purchasing, payment processing, and event operations management."
+    />
+    <meta name="theme-color" content="#111111" />
+    <title>Tictax — Online Ticketing Platform | Nur Akhmad Rahmanto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f8fc;
+        --surface: #fff;
+        --soft: #f0f3fa;
+        --text: #182033;
+        --muted: #657087;
+        --line: #e2e7f0;
+        --accent: #3659d9;
+        --accent-strong: #2445bd;
+        --accent-soft: #eaf0ff;
+        --radius: 18px;
+        --shadow: 0 16px 45px rgba(24, 32, 51, 0.07);
+        --max: 1080px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #10141d;
+          --surface: #191f2b;
+          --soft: #202838;
+          --text: #eef2fa;
+          --muted: #a5afc2;
+          --line: #303a4d;
+          --accent: #91a8ff;
+          --accent-strong: #b0c0ff;
+          --accent-soft: #252f4b;
+          --shadow: 0 16px 45px rgba(0, 0, 0, 0.18);
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 28px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.72 "DM Sans",
+          system-ui,
+          sans-serif;
+      }
+      a {
+        color: inherit;
+      }
+      img {
+        max-width: 100%;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 4px;
+        border-radius: 8px;
+      }
+      .container {
+        width: min(var(--max), calc(100% - 40px));
+        margin: auto;
+      }
+      .topbar {
+        padding: 26px 0 12px;
+      }
+      .back {
+        display: inline-flex;
+        gap: 9px;
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.94rem;
+      }
+      .back:hover {
+        color: var(--accent);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Manrope, sans-serif;
+      }
+      .hero {
+        padding: 54px 0 30px;
+      }
+      .eyebrow,
+      .kicker {
+        color: var(--accent);
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .eyebrow {
+        display: inline-block;
+        padding: 6px 12px;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        background: var(--accent-soft);
+        letter-spacing: 0.07em;
+      }
+      h1 {
+        max-width: 850px;
+        margin: 20px 0 12px;
+        font-size: clamp(2.35rem, 6vw, 4.7rem);
+        line-height: 1.06;
+        letter-spacing: -0.055em;
+      }
+      .subtitle {
+        max-width: 720px;
+        margin: 0;
+        color: var(--muted);
+        font-size: clamp(1.08rem, 2vw, 1.32rem);
+      }
+      .hero-desc {
+        max-width: 760px;
+        margin: 18px 0 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 27px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 47px;
+        padding: 11px 19px;
+        border: 1px solid var(--accent);
+        border-radius: 99px;
+        text-decoration: none;
+        font-weight: 800;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: var(--accent-strong);
+      }
+      .btn-secondary {
+        color: var(--accent);
+      }
+      .cover {
+        margin: 34px 0 0;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+      .cover img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+      }
+      .placeholder {
+        display: grid;
+        place-items: center;
+        min-height: 190px;
+        aspect-ratio: 16/9;
+        padding: 25px;
+        text-align: center;
+        color: var(--muted);
+        background: linear-gradient(135deg, var(--soft), var(--accent-soft));
+      }
+      .cover .placeholder {
+        aspect-ratio: 16/9;
+      }
+      .placeholder strong {
+        display: block;
+        color: var(--text);
+        font:
+          800 1.05rem Manrope,
+          sans-serif;
+      }
+      .placeholder span {
+        display: block;
+        margin-top: 5px;
+        font-size: 0.86rem;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        margin-top: 22px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--line);
+      }
+      .fact {
+        padding: 17px 19px;
+        background: var(--surface);
+        min-width: 0;
+      }
+      .fact dt {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .fact dd {
+        margin: 4px 0 0;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+      }
+      .section {
+        margin-top: 76px;
+      }
+      .section-head {
+        margin-bottom: 23px;
+      }
+      .section-head h2 {
+        margin: 5px 0 0;
+        font-size: clamp(1.65rem, 3vw, 2.25rem);
+        line-height: 1.2;
+        letter-spacing: -0.035em;
+      }
+      .prose {
+        max-width: 790px;
+        color: var(--muted);
+      }
+      .prose p + p {
+        margin-top: 14px;
+      }
+      .lead {
+        color: var(--text);
+        font-size: 1.08rem;
+      }
+      .grid-2,
+      .feature-grid,
+      .role-grid,
+      .gallery,
+      .workflow {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .card {
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+      .card p {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .number {
+        display: inline-grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 0.82rem;
+        font-weight: 800;
+      }
+      .card ul {
+        margin: 12px 0 0;
+        padding-left: 19px;
+        color: var(--muted);
+      }
+      .card li {
+        padding: 3px 0;
+      }
+      .workflow-panel {
+        padding: 23px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+      .workflow-panel ol {
+        list-style: none;
+        counter-reset: step;
+        margin: 17px 0 0;
+        padding: 0;
+      }
+      .workflow-panel li {
+        counter-increment: step;
+        position: relative;
+        min-height: 42px;
+        padding: 0 0 16px 43px;
+        color: var(--muted);
+      }
+      .workflow-panel li:before {
+        content: counter(step, decimal-leading-zero);
+        position: absolute;
+        left: 0;
+        top: 0;
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 0.72rem;
+        font-weight: 800;
+      }
+      .workflow-panel li:not(:last-child):after {
+        content: "";
+        position: absolute;
+        left: 14px;
+        top: 32px;
+        bottom: 0;
+        width: 1px;
+        background: var(--line);
+      }
+      .note {
+        margin-top: 18px;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--soft);
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .stack {
+        display: grid;
+        gap: 13px;
+      }
+      .stack-row {
+        display: grid;
+        grid-template-columns: 155px 1fr;
+        gap: 16px;
+        align-items: start;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+      .stack-row h3 {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.93rem;
+        padding-top: 4px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .tags li {
+        padding: 5px 11px;
+        border-radius: 99px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 0.86rem;
+        font-weight: 700;
+      }
+      .shot {
+        margin: 0;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+      .shot img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+      }
+      .shot figcaption {
+        padding: 14px 16px 16px;
+      }
+      .shot figcaption strong {
+        display: block;
+        font-size: 0.96rem;
+      }
+      .shot figcaption span {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+      .project-end {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 76px;
+        padding: 27px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+      .project-end h2 {
+        margin: 5px 0 0;
+      }
+      .project-end p {
+        margin-top: 5px;
+        color: var(--muted);
+      }
+      .pager {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        margin-top: 45px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .pager a {
+        max-width: 48%;
+        text-decoration: none;
+      }
+      .pager small {
+        display: block;
+        color: var(--muted);
+      }
+      .pager strong {
+        display: block;
+        margin-top: 4px;
+      }
+      .pager a:hover strong {
+        color: var(--accent);
+      }
+      footer {
+        padding: 48px 0 35px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      @media (max-width: 760px) {
+        .facts {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .workflow {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        .container {
+          width: min(100% - 28px, var(--max));
+        }
+        .hero {
+          padding-top: 38px;
+        }
+        .section {
+          margin-top: 58px;
+        }
+        .grid-2,
+        .feature-grid,
+        .role-grid,
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+        .stack-row {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .project-end {
+          padding: 21px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      /* Midnight Editorial: restrained, consistent dark portfolio styling */
+      :root {
+        color-scheme: dark;
+        --bg: #111111;
+        --surface: #191919;
+        --soft: #202020;
+        --text: #f0efea;
+        --muted: #a1a1a1;
+        --line: #383838;
+        --accent: #c2a878;
+        --accent-strong: #d1b98f;
+        --accent-soft: #29251f;
+        --radius: 3px;
+        --shadow: none;
+        --max: 1120px;
+      }
+      @media (prefers-color-scheme: light), (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+        }
+      }
+      html {
+        scroll-padding-top: 24px;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+      }
+      .container {
+        width: min(var(--max), calc(100% - 48px));
+      }
+      .back:hover,
+      .pager a:hover strong {
+        color: var(--accent);
+      }
+      .eyebrow {
+        border-radius: 2px;
+        background: transparent;
+        color: var(--muted);
+        letter-spacing: 0.1em;
+      }
+      .kicker {
+        color: var(--accent);
+        letter-spacing: 0.12em;
+      }
+      h1 {
+        max-width: 900px;
+        font-size: clamp(2.5rem, 7vw, 5.3rem);
+        letter-spacing: -0.065em;
+      }
+      .btn {
+        border-radius: 3px;
+        transition:
+          background 0.18s ease,
+          border-color 0.18s ease,
+          color 0.18s ease;
+      }
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #171512;
+      }
+      .btn-primary:hover {
+        background: var(--accent-strong);
+        border-color: var(--accent-strong);
+      }
+      .btn-secondary {
+        color: var(--text);
+        border-color: var(--line);
+      }
+      .cover {
+        border-radius: 3px;
+        background: var(--surface);
+        box-shadow: none;
+      }
+      .cover-open,
+      .shot-open {
+        position: relative;
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: #0b0b0b;
+        cursor: zoom-in;
+        text-align: left;
+        overflow: hidden;
+      }
+      .cover-open img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: contain;
+        background: #0b0b0b;
+      }
+      .cover-caption {
+        padding: 11px 15px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        border-top: 1px solid var(--line);
+      }
+      .facts {
+        border-radius: 3px;
+      }
+      .fact {
+        background: var(--surface);
+      }
+      .section {
+        margin-top: 88px;
+      }
+      .section-head {
+        margin-bottom: 26px;
+      }
+      .card,
+      .workflow-panel,
+      .stack-row,
+      .shot,
+      .project-end {
+        border-radius: 3px;
+        box-shadow: none;
+      }
+      .card,
+      .workflow-panel,
+      .stack-row,
+      .project-end {
+        background: var(--surface);
+      }
+      .number,
+      .workflow-panel li:before,
+      .tags li {
+        border-radius: 2px;
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .note {
+        border-radius: 3px;
+        background: var(--surface);
+      }
+      .stack-row {
+        border-radius: 3px;
+      }
+      .tags li {
+        border-radius: 2px;
+      }
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+      .shot {
+        min-width: 0;
+        background: var(--surface);
+      }
+      .shot-open img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: contain;
+        background: #0b0b0b;
+        transition: transform 0.22s ease;
+      }
+      .shot-open:hover img,
+      .cover-open:hover img {
+        transform: scale(1.012);
+      }
+      .image-open:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -3px;
+      }
+      .zoom-hint {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        padding: 6px 9px;
+        background: rgba(17, 17, 17, 0.9);
+        color: #f0efea;
+        font-size: 0.72rem;
+        opacity: 0;
+        transition: opacity 0.18s ease;
+      }
+      .image-open:hover .zoom-hint,
+      .image-open:focus-visible .zoom-hint {
+        opacity: 1;
+      }
+      .shot figcaption {
+        padding: 15px 16px 17px;
+      }
+      .shot figcaption strong {
+        color: var(--text);
+      }
+      .shot img.is-missing {
+        display: none;
+      }
+      .image-open.image-failed {
+        min-height: 210px;
+        cursor: default;
+      }
+      .image-open.image-failed:after {
+        content: "Image not found — check the file path";
+        display: grid;
+        place-items: center;
+        min-height: 210px;
+        padding: 24px;
+        color: var(--muted);
+        font-size: 0.86rem;
+        text-align: center;
+      }
+      .lightbox {
+        width: min(96vw, 1500px);
+        max-width: none;
+        max-height: 94vh;
+        padding: 54px 18px 18px;
+        border: 1px solid #454545;
+        background: #111;
+        color: #f0efea;
+        overflow: auto;
+      }
+      .lightbox::backdrop {
+        background: rgba(0, 0, 0, 0.92);
+      }
+      .lightbox img {
+        display: block;
+        max-width: 100%;
+        max-height: calc(94vh - 100px);
+        width: auto;
+        height: auto;
+        margin: 0 auto;
+        object-fit: contain;
+      }
+      .lightbox-close {
+        position: absolute;
+        top: 12px;
+        right: 14px;
+        min-width: 38px;
+        min-height: 38px;
+        border: 1px solid #555;
+        border-radius: 2px;
+        background: #202020;
+        color: #f0efea;
+        font-size: 1.25rem;
+        cursor: pointer;
+      }
+      .lightbox-caption {
+        margin: 12px 0 0;
+        color: #a1a1a1;
+        text-align: center;
+        font-size: 0.85rem;
+      }
+      .project-end {
+        border-radius: 3px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+      }
+      @media (max-width: 760px) {
+        .container {
+          width: min(100% - 36px, var(--max));
+        }
+        .gallery {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 14px;
+        }
+        .section {
+          margin-top: 68px;
+        }
+        .shot figcaption {
+          padding: 12px;
+        }
+        .shot figcaption strong {
+          font-size: 0.9rem;
+        }
+        .shot figcaption span {
+          font-size: 0.8rem;
+        }
+      }
+      @media (max-width: 520px) {
+        .container {
+          width: min(100% - 28px, var(--max));
+        }
+        .hero {
+          padding-top: 36px;
+        }
+        h1 {
+          font-size: clamp(2.35rem, 12vw, 3.6rem);
+        }
+        .section {
+          margin-top: 62px;
+        }
+        .gallery {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .facts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .stack-row {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .project-end {
+          padding: 21px;
+        }
+        .lightbox {
+          width: 100vw;
+          max-height: 100dvh;
+          padding: 58px 10px 14px;
+          border-left: 0;
+          border-right: 0;
+        }
+        .lightbox img {
+          max-height: calc(100dvh - 110px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="back" href="index.html#projects">← Back to all projects</a>
+      </nav>
+      <main>
+        <!-- HERO: ganti judul, ringkasan, cover, dan tautan untuk setiap project. -->
+        <header class="hero">
+          <span class="eyebrow">Selected Work · Online Ticketing</span>
+          <h1>Tictax — Online Ticketing Platform</h1>
+          <p class="subtitle">
+            A full-stack event ticketing and management system.
+          </p>
+          <p class="hero-desc">
+            Tictax helps customers discover events and purchase tickets online,
+            while providing administrators and event organizers with tools to
+            manage events, transactions, notifications, and ticket validation.
+          </p>
+          <div class="actions">
+            <a
+              class="btn btn-primary"
+              href="https://tictax.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Visit live website ↗</a
+            >
+          </div>
+          <figure class="cover">
+            <button
+              class="cover-open image-open"
+              type="button"
+              data-full="porto/tictak.png"
+              aria-label="View Tictax cover image"
+            >
+              <img
+                src="porto/tictak.png"
+                alt="Tictax online ticketing platform homepage"
+                loading="eager"
+                decoding="async"
+              />
+              <span class="zoom-hint">View image ↗</span>
+            </button>
+            <figcaption class="cover-caption">
+              Tictax — online ticketing platform
+            </figcaption>
+          </figure>
+          <dl class="facts">
+            <div class="fact">
+              <dt>My role</dt>
+              <dd>Full Stack Web Developer</dd>
+            </div>
+            <div class="fact">
+              <dt>Framework</dt>
+              <dd>Laravel 10</dd>
+            </div>
+            <div class="fact">
+              <dt>Payment</dt>
+              <dd>Midtrans</dd>
+            </div>
+            <div class="fact">
+              <dt>Deployment</dt>
+              <dd>Live / Production</dd>
+            </div>
+          </dl>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section class="section" id="overview">
+          <div class="section-head">
+            <span class="kicker">01 / Overview</span>
+            <h2>About the project</h2>
+          </div>
+          <div class="prose">
+            <p class="lead">
+              Tictax is a web-based ticketing platform for events such as
+              concerts, running events, and other public activities. Customers
+              can browse event information and purchase tickets without having
+              to create an account first.
+            </p>
+            <p>
+              The platform also provides an administrative environment for
+              managing event data, promotional codes, transactions, ticket
+              records, and users. Its payment flow is integrated with Midtrans,
+              while email notifications keep customers informed about payment
+              instructions and successful payments.
+            </p>
+            <p>
+              The application separates access for administrators, event
+              organizers, and customers so that each role can use the parts of
+              the platform relevant to them.
+            </p>
+          </div>
+        </section>
+
+        <!-- MY ROLE: pisahkan kontribusi developer dari daftar kemampuan produk. -->
+        <section class="section" id="role">
+          <div class="section-head">
+            <span class="kicker">02 / Contribution</span>
+            <h2>My role & responsibilities</h2>
+          </div>
+          <p class="prose">
+            I worked on the full-stack development of Tictax, covering the
+            customer-facing ticket-purchasing experience and the administrative
+            features used to operate the platform.
+          </p>
+          <div class="role-grid" style="margin-top: 18px">
+            <article class="card">
+              <span class="number">01</span>
+              <h3>Application development</h3>
+              <p>
+                Developed the public website, ticket-purchasing flow, and
+                administrative interfaces.
+              </p>
+            </article>
+            <article class="card">
+              <span class="number">02</span>
+              <h3>Business logic</h3>
+              <p>
+                Implemented event, transaction, ticket, promotional-code, and
+                user-management logic.
+              </p>
+            </article>
+            <article class="card">
+              <span class="number">03</span>
+              <h3>Third-party integration</h3>
+              <p>
+                Integrated Midtrans payment processing and email notifications
+                for the purchasing flow.
+              </p>
+            </article>
+            <article class="card">
+              <span class="number">04</span>
+              <h3>Access & operations</h3>
+              <p>
+                Implemented role-based access and tools for transaction
+                monitoring and ticket validation.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- FEATURES: kelompokkan fitur berdasarkan modul; hindari satu daftar panjang. -->
+        <section class="section" id="features">
+          <div class="section-head">
+            <span class="kicker">03 / Product capabilities</span>
+            <h2>Key features</h2>
+          </div>
+          <div class="feature-grid">
+            <article class="card">
+              <span class="number">01</span>
+              <h3>Event discovery & information</h3>
+              <ul>
+                <li>Homepage event carousel.</li>
+                <li>Event listings and category sections.</li>
+                <li>Event detail, facilities, and terms & conditions pages.</li>
+                <li>Different layouts to present event collections.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <span class="number">02</span>
+              <h3>Ticket purchasing & checkout</h3>
+              <ul>
+                <li>Ticket purchase without mandatory customer login.</li>
+                <li>Ticket selection and purchaser information form.</li>
+                <li>Email address collection during checkout.</li>
+                <li>Order creation before payment.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <span class="number">03</span>
+              <h3>Payment & transaction management</h3>
+              <ul>
+                <li>Midtrans payment gateway integration.</li>
+                <li>Pending payment and paid transaction statuses.</li>
+                <li>Automatic status update after payment confirmation.</li>
+                <li>Transaction listing and monitoring.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <span class="number">04</span>
+              <h3>Email notification management</h3>
+              <ul>
+                <li>Payment instruction email after order creation.</li>
+                <li>
+                  Payment confirmation and e-ticket email after successful
+                  payment.
+                </li>
+                <li>Email delivery status: not sent and successfully sent.</li>
+                <li>Individual and bulk resend options with filters.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <span class="number">05</span>
+              <h3>Ticket validation</h3>
+              <ul>
+                <li>Ticket checking through scanner or ticket code.</li>
+                <li>Ticket record and usage-status verification.</li>
+                <li>
+                  Purchaser information displayed after a ticket is checked.
+                </li>
+                <li>Ticket validation for event entry operations.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <span class="number">06</span>
+              <h3>Dashboard & platform management</h3>
+              <ul>
+                <li>
+                  Overview of ticket totals, revenue, platform revenue, and
+                  users.
+                </li>
+                <li>Event and promotional-code management.</li>
+                <li>Transaction and ticket management.</li>
+                <li>User management and role assignment.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- WORKFLOW: alur lintas modul, bukan mengulang daftar fitur. -->
+        <section class="section" id="workflow">
+          <div class="section-head">
+            <span class="kicker">04 / How it works</span>
+            <h2>System workflow</h2>
+          </div>
+          <div class="workflow">
+            <article class="workflow-panel">
+              <h3>Ticket purchase & payment flow</h3>
+              <ol>
+                <li>Customer browses events and opens an event detail page.</li>
+                <li>
+                  Customer selects a ticket and enters purchaser information.
+                </li>
+                <li>
+                  The system creates an order with a pending payment status.
+                </li>
+                <li>
+                  The customer receives an email containing payment information.
+                </li>
+                <li>The customer completes payment through Midtrans.</li>
+                <li>
+                  After payment confirmation, the transaction status changes to
+                  paid.
+                </li>
+                <li>
+                  The customer receives a payment confirmation and e-ticket by
+                  email.
+                </li>
+              </ol>
+            </article>
+            <article class="workflow-panel">
+              <h3>Ticket validation flow</h3>
+              <ol>
+                <li>Organizer opens the ticket validation feature.</li>
+                <li>Organizer scans a ticket or enters its code.</li>
+                <li>The system checks the ticket against its stored record.</li>
+                <li>Relevant ticket and purchaser information is displayed.</li>
+                <li>
+                  The ticket's usage status can be checked during event entry.
+                </li>
+              </ol>
+            </article>
+          </div>
+        </section>
+
+        <!-- ACCESS CONTROL: section opsional; pertahankan hanya jika project memiliki role/permission. -->
+        <section class="section" id="access-control">
+          <div class="section-head">
+            <span class="kicker">05 / Authorization</span>
+            <h2>Role-based access control</h2>
+          </div>
+          <p class="prose">
+            Tictax separates access into three user roles. Event organizer
+            access is scoped to events associated with the organizer, while
+            administrators can manage the platform.
+          </p>
+          <div class="role-grid" style="margin-top: 18px">
+            <article class="card">
+              <span class="number">01</span>
+              <h3>Administrator</h3>
+              <p>
+                Full access to the administrative panel and platform-wide
+                management.
+              </p>
+              <ul>
+                <li>Manage events, transactions, tickets, and users.</li>
+                <li>Access platform-wide operational data.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <span class="number">02</span>
+              <h3>Event organizer</h3>
+              <p>
+                Access is limited to data associated with the organizer's own
+                events.
+              </p>
+              <ul>
+                <li>View owned events and related transactions.</li>
+                <li>
+                  Access tickets and relevant customer records for those events.
+                </li>
+              </ul>
+            </article>
+            <article class="card">
+              <span class="number">03</span>
+              <h3>Customer</h3>
+              <p>Uses the public-facing website and purchasing experience.</p>
+              <ul>
+                <li>Browse public event information.</li>
+                <li>Purchase tickets without access to the admin panel.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="note">
+            <strong>Data access principle:</strong> organizer-owned events are
+            associated with the organizer's user ID. Related transaction and
+            ticket records are accessed through their event relationships. This
+            is a conceptual explanation of the access rules, not a database
+            schema diagram.
+          </div>
+        </section>
+
+        <!-- TECH STACK: cantumkan teknologi yang sudah dikonfirmasi saja. -->
+        <section class="section" id="technology">
+          <div class="section-head">
+            <span class="kicker">06 / Implementation</span>
+            <h2>Technology stack</h2>
+          </div>
+          <div class="stack">
+            <div class="stack-row">
+              <h3>Backend framework</h3>
+              <ul class="tags">
+                <li>Laravel 10</li>
+                <li>PHP</li>
+              </ul>
+            </div>
+            <div class="stack-row">
+              <h3>Frontend</h3>
+              <ul class="tags">
+                <li>JavaScript</li>
+              </ul>
+            </div>
+            <div class="stack-row">
+              <h3>Payment integration</h3>
+              <ul class="tags">
+                <li>Midtrans</li>
+              </ul>
+            </div>
+            <div class="stack-row">
+              <h3>Application features</h3>
+              <ul class="tags">
+                <li>Email notifications</li>
+                <li>Ticket validation</li>
+                <li>Excel export</li>
+                <li>Role-based access</li>
+              </ul>
+            </div>
+          </div>
+          <!-- Tambahkan database, UI framework, scanner library, email provider, atau hosting hanya setelah dipastikan. -->
+        </section>
+
+        <!-- OPTIONAL: tambahkan Challenges & Solutions jika ada tantangan nyata dan solusi yang bisa dijelaskan.
+         Jangan membuat klaim performa atau angka yang tidak diukur. -->
+
+        <!-- GALLERY: ganti placeholder dengan screenshot asli. -->
+        <section class="section" id="gallery">
+          <div class="section-head">
+            <span class="kicker">07 / Screenshots</span>
+            <h2>Project gallery</h2>
+            <p class="prose">
+              Selected screens from the platform. Select an image to inspect it
+              at full size.
+            </p>
+          </div>
+          <div class="gallery">
+            <figure class="shot">
+              <button
+                class="shot-open image-open"
+                type="button"
+                data-full="porto/tictak_home.png"
+                aria-label="View Homepage screenshot"
+              >
+                <img
+                  src="porto/tictak_home.png"
+                  alt="Tictax homepage screenshot"
+                  loading="lazy"
+                  decoding="async"
+                /><span class="zoom-hint">View image ↗</span>
+              </button>
+              <figcaption>
+                <strong>Event discovery</strong
+                ><span>Homepage carousel, event listings, and categories.</span>
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <button
+                class="shot-open image-open"
+                type="button"
+                data-full="porto/tictak_detail_event.png"
+                aria-label="View Event detail screenshot"
+              >
+                <img
+                  src="porto/tictak_detail_event.png"
+                  alt="Tictax event detail screenshot"
+                  loading="lazy"
+                  decoding="async"
+                /><span class="zoom-hint">View image ↗</span>
+              </button>
+              <figcaption>
+                <strong>Event information</strong
+                ><span
+                  >Event description, facilities, and terms & conditions.</span
+                >
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <button
+                class="shot-open image-open"
+                type="button"
+                data-full="porto/tictak_pesan.png"
+                aria-label="View Ticket checkout screenshot"
+              >
+                <img
+                  src="porto/tictak_pesan.png"
+                  alt="Tictax ticket checkout screenshot"
+                  loading="lazy"
+                  decoding="async"
+                /><span class="zoom-hint">View image ↗</span>
+              </button>
+              <figcaption>
+                <strong>Ticket purchasing</strong
+                ><span>Ticket selection and purchaser information form.</span>
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <button
+                class="shot-open image-open"
+                type="button"
+                data-full="porto/tictak_qty.png"
+                aria-label="View Ticket checkout screenshot"
+              >
+                <img
+                  src="porto/tictak_qty.png"
+                  alt="Tictax ticket checkout screenshot"
+                  loading="lazy"
+                  decoding="async"
+                /><span class="zoom-hint">View image ↗</span>
+              </button>
+              <figcaption>
+                <strong>Ticket purchasing</strong
+                ><span>Ticket selection and purchaser information form.</span>
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <button
+                class="shot-open image-open"
+                type="button"
+                data-full="porto/tictak_dashboard.png"
+                aria-label="View Admin dashboard screenshot"
+              >
+                <img
+                  src="porto/tictak_dashboard.png"
+                  alt="Tictax admin dashboard screenshot"
+                  loading="lazy"
+                  decoding="async"
+                /><span class="zoom-hint">View image ↗</span>
+              </button>
+              <figcaption>
+                <strong>Dashboard overview</strong
+                ><span
+                  >Ticket, revenue, platform revenue, and user statistics.</span
+                >
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <button
+                class="shot-open image-open"
+                type="button"
+                data-full="porto/tictak_scant1.png"
+                aria-label="View Transaction management screenshot"
+              >
+                <img
+                  src="porto/tictak_scant1.png"
+                  alt="Tictax transaction management screenshot"
+                  loading="lazy"
+                  decoding="async"
+                /><span class="zoom-hint">View image ↗</span>
+              </button>
+              <figcaption>
+                <strong>Transaction operations</strong
+                ><span
+                  >Payment status monitoring and email resend management.</span
+                >
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <button
+                class="shot-open image-open"
+                type="button"
+                data-full="porto/tictak_email.png"
+                aria-label="View Transaction management screenshot"
+              >
+                <img
+                  src="porto/tictak_email.png"
+                  alt="Tictax transaction management screenshot"
+                  loading="lazy"
+                  decoding="async"
+                /><span class="zoom-hint">View image ↗</span>
+              </button>
+              <figcaption>
+                <strong>Email ticket</strong
+                ><span
+                  >Ticketing Email, Pdf, multiple ticket.</span
+                >
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <button
+                class="shot-open image-open"
+                type="button"
+                data-full="porto/tictak_scan.png"
+                aria-label="View Ticket validation screenshot"
+              >
+                <img
+                  src="porto/tictak_scan.png"
+                  alt="Tictax ticket validation screenshot"
+                  loading="lazy"
+                  decoding="async"
+                /><span class="zoom-hint">View image ↗</span>
+              </button>
+              <figcaption>
+                <strong>Ticket check-in</strong
+                ><span
+                  >Ticket scanning or code validation and purchaser
+                  information.</span
+                >
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="project-end" id="project-info">
+          <div>
+            <span class="kicker">Project information</span>
+            <h2>Explore Tictax</h2>
+            <p>
+              Visit the live platform to see its public event discovery and
+              ticket-purchasing experience.
+            </p>
+          </div>
+          <a
+            class="btn btn-primary"
+            href="https://tictax.id/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Open Tictax ↗</a
+          >
+        </section>
+        <!-- Ubah tautan next project sesuai nama file project berikutnya. -->
+        <nav class="pager" aria-label="Other portfolio projects">
+          <a href="index.html#projects"
+            ><small>← Back</small><strong>All projects</strong></a
+          ><a href="detail-tokopoto.html" style="text-align: right"
+            ><small>Next project →</small><strong>Tokopoto</strong></a
+          >
+        </nav>
+      </main>
+      <dialog class="lightbox" id="imageLightbox" aria-label="Image preview">
+        <button
+          class="lightbox-close"
+          type="button"
+          aria-label="Close image preview"
+        >
+          ×
+        </button>
+        <img id="lightboxImage" src="" alt="" />
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+      </dialog>
+      <footer>
+        © <span id="year">2026</span> Nur Akhmad Rahmanto · Portfolio
+      </footer>
+    </div>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.querySelectorAll(".image-open img").forEach((img) => {
+        img.addEventListener(
+          "error",
+          () => {
+            img.classList.add("is-missing");
+            img.closest(".image-open")?.classList.add("image-failed");
+          },
+          { once: true },
+        );
+      });
+      const lightbox = document.getElementById("imageLightbox");
+      const previewImage = document.getElementById("lightboxImage");
+      const previewCaption = document.getElementById("lightboxCaption");
+      const closeButton = lightbox.querySelector(".lightbox-close");
+      let previousFocus = null;
+      document.querySelectorAll(".image-open").forEach((button) => {
+        button.addEventListener("click", () => {
+          const image = button.querySelector("img");
+          if (!image || image.classList.contains("is-missing")) return;
+          previousFocus = button;
+          previewImage.src = button.dataset.full;
+          previewImage.alt = image.alt;
+          previewCaption.textContent =
+            button
+              .closest("figure")
+              ?.querySelector("figcaption")
+              ?.textContent?.trim() || image.alt;
+          lightbox.showModal();
+          closeButton.focus();
+        });
+      });
+      function closePreview() {
+        if (lightbox.open) lightbox.close();
+      }
+      closeButton.addEventListener("click", closePreview);
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) closePreview();
+      });
+      lightbox.addEventListener("close", () => {
+        previewImage.removeAttribute("src");
+        previousFocus?.focus();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closePreview();
+      });
+    </script>
+  </body>
+</html>

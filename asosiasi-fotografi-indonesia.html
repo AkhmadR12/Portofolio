@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="id" data-page="af">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -17,6 +17,14 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") || "dark";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
     <style>
       :root {
         color-scheme: light dark;
@@ -893,25 +901,98 @@
           animation-duration: 0.01ms !important;
         }
       }
+
+      /* MODE TERANG (warna sama dengan index.html) */
+      :root {
+        --img-bg: #0b0b0b;
+        --on-accent: #171512;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --bg: #f7f5f0;
+        --surface: #ffffff;
+        --soft: #ece8df;
+        --text: #1c1a17;
+        --muted: #57534c;
+        --line: #ddd8cd;
+        --accent: #76592a;
+        --accent-strong: #5f4720;
+        --accent-soft: #f0e9da;
+        --img-bg: #ece8df;
+        --on-accent: #ffffff;
+      }
+      .btn-primary,
+      .btn-primary:hover {
+        color: var(--on-accent);
+      }
+      .cover-open,
+      .shot-open,
+      .cover-open img,
+      .shot-open img,
+      .placeholder {
+        background: var(--img-bg);
+      }
+      html[lang="id"] .image-open.image-failed:after {
+        content: "Gambar tidak ditemukan — periksa lokasi file";
+      }
+
+      /* TOMBOL BAHASA & TEMA */
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .toggles {
+        display: flex;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .toggle {
+        height: 34px;
+        min-width: 40px;
+        padding: 0 10px;
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .toggle:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .cover img {
+        background: var(--img-bg);
+      }
+      html[lang="id"] .shot-open.image-failed::after {
+        content: "Gambar tidak ditemukan — periksa lokasi file";
+      }
     </style>
   </head>
   <body>
     <div class="container">
-      <nav class="topbar" aria-label="Main navigation">
-        <a class="back" href="index.html#projects">← Back to all projects</a>
+      <nav class="topbar" aria-label="Main navigation" data-i18n-aria="detail.navaria">
+        <a class="back" href="index.html#projects" data-i18n="detail.back">← Back to all projects</a>
+        <div class="toggles">
+          <button type="button" class="toggle" id="langToggle">EN</button>
+          <button type="button" class="toggle" id="themeToggle">☀️</button>
+        </div>
       </nav>
 
       <main>
         <header class="hero">
-          <span class="eyebrow"
-            >Selected Work · Organization & Membership Platform</span
+          <span class="eyebrow" data-i18n="af.18">Selected Work · Organization & Membership Platform</span
           >
           <h1>Asosiasi Fotografi Indonesia</h1>
-          <p class="subtitle">
+          <p class="subtitle" data-i18n="af.26">
             An organizational website and digital membership platform for the
             photography community.
           </p>
-          <p class="hero-desc">
+          <p class="hero-desc" data-i18n="af.30">
             A web platform that presents the organization, supports priority and
             general member registration, visualizes member distribution across
             Indonesia, and provides administrative tools for seminars,
@@ -922,8 +1003,7 @@
               class="btn btn-primary"
               href="https://asosiasi.fotografiindonesia.com/"
               target="_blank"
-              rel="noopener noreferrer"
-              >Visit live website ↗</a
+              rel="noopener noreferrer" data-i18n="detail.visit">Visit live website ↗</a
             >
           </div>
           <figure class="cover">
@@ -935,7 +1015,7 @@
           </figure>
           <dl class="facts">
             <div class="fact">
-              <dt>My role</dt>
+              <dt data-i18n="detail.myrole">My role</dt>
               <dd>Full Stack Web Developer</dd>
             </div>
             <div class="fact">
@@ -947,30 +1027,30 @@
               <dd>JavaScript · React</dd>
             </div>
             <div class="fact">
-              <dt>Deployment</dt>
-              <dd>Live / Production</dd>
+              <dt data-i18n="tx.deploy">Deployment</dt>
+              <dd data-i18n="tx.live">Live / Production</dd>
             </div>
           </dl>
         </header>
 
         <section class="section" id="overview">
           <div class="section-head">
-            <span class="kicker">01 / Overview</span>
-            <h2>About the project</h2>
+            <span class="kicker" data-i18n="detail.overview">01 / Overview</span>
+            <h2 data-i18n="detail.about">About the project</h2>
           </div>
           <div class="prose">
-            <p class="lead">
+            <p class="lead" data-i18n="af.120">
               Asosiasi Fotografi Indonesia is an organization-focused website
               that combines public-facing profile information with digital
               membership and member-data management features.
             </p>
-            <p>
+            <p data-i18n="af.124">
               The public website introduces the organization through a homepage
               carousel, program kerja, popup announcements, and links to other
               platforms. It also provides separate registration paths for
               priority and general members.
             </p>
-            <p>
+            <p data-i18n="af.128">
               Beyond the public profile, the platform presents membership
               insights through statistics, geographic distribution, charts, and
               a searchable member directory. An administrative panel supports
@@ -982,10 +1062,10 @@
 
         <section class="section" id="role">
           <div class="section-head">
-            <span class="kicker">02 / Contribution</span>
-            <h2>My role & responsibilities</h2>
+            <span class="kicker" data-i18n="detail.contribution">02 / Contribution</span>
+            <h2 data-i18n="detail.responsibilities">My role & responsibilities</h2>
           </div>
-          <p class="prose">
+          <p class="prose" data-i18n="af.150">
             I worked on the full-stack development of the platform, covering
             public-facing pages, membership-related features, data
             visualization, and administrative functionality.
@@ -993,32 +1073,32 @@
           <div class="role-grid" style="margin-top: 18px">
             <article class="card">
               <span class="number">01</span>
-              <h3>Public website development</h3>
-              <p>
+              <h3 data-i18n="af.162">Public website development</h3>
+              <p data-i18n="af.166">
                 Built the organization profile experience, homepage sections,
                 supporting content, and responsive page layouts.
               </p>
             </article>
             <article class="card">
               <span class="number">02</span>
-              <h3>Membership features</h3>
-              <p>
+              <h3 data-i18n="af.178">Membership features</h3>
+              <p data-i18n="af.182">
                 Implemented priority and general member registration experiences
                 and member information presentation.
               </p>
             </article>
             <article class="card">
               <span class="number">03</span>
-              <h3>Data visualization</h3>
-              <p>
+              <h3 data-i18n="af.194">Data visualization</h3>
+              <p data-i18n="af.198">
                 Developed member statistics, geographic distribution views,
                 filters, and chart-based summaries.
               </p>
             </article>
             <article class="card">
               <span class="number">04</span>
-              <h3>Admin panel development</h3>
-              <p>
+              <h3 data-i18n="af.210">Admin panel development</h3>
+              <p data-i18n="af.214">
                 Built management features for seminars, members, attendance,
                 homepage content, FAQs, and certificates.
               </p>
@@ -1028,38 +1108,38 @@
 
         <section class="section" id="features">
           <div class="section-head">
-            <span class="kicker">03 / Product capabilities</span>
-            <h2>Key features</h2>
+            <span class="kicker" data-i18n="detail.capabilities">03 / Product capabilities</span>
+            <h2 data-i18n="detail.features">Key features</h2>
           </div>
           <div class="feature-grid">
             <article class="card">
               <span class="number">01</span>
-              <h3>Organization homepage</h3>
+              <h3 data-i18n="af.246">Organization homepage</h3>
               <ul>
-                <li>Homepage carousel for featured content.</li>
-                <li>Popup content or announcements.</li>
-                <li>Program kerja presentation.</li>
-                <li>Links to the organization's other platforms.</li>
-                <li>
+                <li data-i18n="af.252">Homepage carousel for featured content.</li>
+                <li data-i18n="af.256">Popup content or announcements.</li>
+                <li data-i18n="af.260">Program kerja presentation.</li>
+                <li data-i18n="af.264">Links to the organization's other platforms.</li>
+                <li data-i18n="af.268">
                   Subtle parallax-style decorative icons behind page content.
                 </li>
               </ul>
             </article>
             <article class="card">
               <span class="number">02</span>
-              <h3>Member registration</h3>
+              <h3 data-i18n="af.282">Member registration</h3>
               <ul>
-                <li>
+                <li data-i18n="af.288">
                   Online registration form presented as a website experience.
                 </li>
-                <li>
+                <li data-i18n="af.292">
                   Separate registration paths for priority and general members.
                 </li>
-                <li>
+                <li data-i18n="af.296">
                   Registration submission connected to the WhatsApp group
                   joining process.
                 </li>
-                <li>
+                <li data-i18n="af.300">
                   Priority member information includes name, social media,
                   photo, and portfolio.
                 </li>
@@ -1067,46 +1147,46 @@
             </article>
             <article class="card">
               <span class="number">03</span>
-              <h3>General member directory & insights</h3>
+              <h3 data-i18n="af.314">General member directory & insights</h3>
               <ul>
-                <li>Total general member statistics.</li>
-                <li>Number of cities and provinces represented.</li>
-                <li>Average member distribution by province.</li>
-                <li>Geographic member distribution map.</li>
-                <li>Map filters by province or city.</li>
-                <li>Donut and bar charts, including top-five summaries.</li>
-                <li>Searchable and filterable general member table.</li>
+                <li data-i18n="af.320">Total general member statistics.</li>
+                <li data-i18n="af.324">Number of cities and provinces represented.</li>
+                <li data-i18n="af.328">Average member distribution by province.</li>
+                <li data-i18n="af.332">Geographic member distribution map.</li>
+                <li data-i18n="af.336">Map filters by province or city.</li>
+                <li data-i18n="af.340">Donut and bar charts, including top-five summaries.</li>
+                <li data-i18n="af.344">Searchable and filterable general member table.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">04</span>
-              <h3>Priority member showcase</h3>
+              <h3 data-i18n="af.358">Priority member showcase</h3>
               <ul>
-                <li>Displays priority member profiles.</li>
-                <li>Shows member name and social media links.</li>
-                <li>Displays profile photos and portfolio information.</li>
-                <li>
+                <li data-i18n="af.364">Displays priority member profiles.</li>
+                <li data-i18n="af.368">Shows member name and social media links.</li>
+                <li data-i18n="af.372">Displays profile photos and portfolio information.</li>
+                <li data-i18n="af.376">
                   Uses data submitted through the priority membership form.
                 </li>
               </ul>
             </article>
             <article class="card">
               <span class="number">05</span>
-              <h3>Event attendance</h3>
+              <h3 data-i18n="af.390">Event attendance</h3>
               <ul>
-                <li>Select an event that requires attendance recording.</li>
-                <li>Enter the member ID for identification.</li>
-                <li>Upload a photo as attendance evidence.</li>
+                <li data-i18n="af.396">Select an event that requires attendance recording.</li>
+                <li data-i18n="af.400">Enter the member ID for identification.</li>
+                <li data-i18n="af.404">Upload a photo as attendance evidence.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">06</span>
-              <h3>Administrative content management</h3>
+              <h3 data-i18n="af.418">Administrative content management</h3>
               <ul>
-                <li>Manage homepage carousel and popup content.</li>
-                <li>Manage program or event information.</li>
-                <li>Manage FAQ content.</li>
-                <li>Manage certificates.</li>
+                <li data-i18n="af.424">Manage homepage carousel and popup content.</li>
+                <li data-i18n="af.428">Manage program or event information.</li>
+                <li data-i18n="af.432">Manage FAQ content.</li>
+                <li data-i18n="af.436">Manage certificates.</li>
               </ul>
             </article>
           </div>
@@ -1114,59 +1194,59 @@
 
         <section class="section" id="membership-flow">
           <div class="section-head">
-            <span class="kicker">04 / Membership journey</span>
-            <h2>Membership registration flow</h2>
+            <span class="kicker" data-i18n="af.452">04 / Membership journey</span>
+            <h2 data-i18n="af.456">Membership registration flow</h2>
           </div>
           <div class="workflow">
             <article class="workflow-panel">
-              <h3>Priority membership</h3>
+              <h3 data-i18n="af.466">Priority membership</h3>
               <ol>
-                <li>Applicant opens the priority member registration page.</li>
-                <li>
+                <li data-i18n="af.472">Applicant opens the priority member registration page.</li>
+                <li data-i18n="af.476">
                   Applicant completes the online form and provides profile
                   details.
                 </li>
-                <li>
+                <li data-i18n="af.480">
                   Submitted information is available for the priority member
                   process.
                 </li>
-                <li>
+                <li data-i18n="af.484">
                   Priority member information can be presented on the public
                   member page.
                 </li>
               </ol>
             </article>
             <article class="workflow-panel">
-              <h3>General membership</h3>
+              <h3 data-i18n="af.494">General membership</h3>
               <ol>
-                <li>Applicant opens the general member registration form.</li>
-                <li>Applicant completes and submits the form.</li>
-                <li>
+                <li data-i18n="af.500">Applicant opens the general member registration form.</li>
+                <li data-i18n="af.504">Applicant completes and submits the form.</li>
+                <li data-i18n="af.508">
                   The registration flow connects the applicant with the WhatsApp
                   group.
                 </li>
-                <li>
+                <li data-i18n="af.512">
                   Member data contributes to the directory, statistics, charts,
                   and map distribution.
                 </li>
               </ol>
             </article>
           </div>
-          <div class="note">
+          <!-- <div class="note">
             <strong>Documentation note:</strong> the exact WhatsApp handoff
             mechanism (automatic group invitation, redirect link, or another
             process) has not been specified, so this page describes it generally
             as a WhatsApp group joining flow.
-          </div>
+          </div> -->
         </section>
 
         <section class="section" id="member-insights">
           <div class="section-head">
-            <span class="kicker">05 / Member data</span>
-            <h2>Geographic member insights</h2>
+            <span class="kicker" data-i18n="af.530">05 / Member data</span>
+            <h2 data-i18n="af.534">Geographic member insights</h2>
           </div>
           <div class="prose">
-            <p>
+            <p data-i18n="af.542">
               The general member page is more than a static directory. It
               summarizes the geographic spread of members and lets visitors
               explore the distribution through filters and visual summaries.
@@ -1174,71 +1254,69 @@
           </div>
           <div class="stat-strip">
             <div class="stat-box">
-              <strong>Member statistics</strong
-              ><span
-                >Total general members and average distribution by
+              <strong data-i18n="af.552">Member statistics</strong
+              ><span data-i18n="af.556">Total general members and average distribution by
                 province.</span
               >
             </div>
             <div class="stat-box">
-              <strong>Map exploration</strong
-              ><span>Member distribution with province and city filters.</span>
+              <strong data-i18n="af.564">Map exploration</strong
+              ><span data-i18n="af.568">Member distribution with province and city filters.</span>
             </div>
             <div class="stat-box">
-              <strong>Charts & directory</strong
-              ><span
-                >Donut chart, bar chart, top-five summaries, and filterable
+              <strong data-i18n="af.576">Charts & directory</strong
+              ><span data-i18n="af.580">Donut chart, bar chart, top-five summaries, and filterable
                 member table.</span
               >
             </div>
           </div>
-          <div class="note">
+          <!-- <div class="note">
             <strong>Visual evidence to capture:</strong> take a screenshot of
             the member map, the province/city filter state, both chart types,
             and the member table. Avoid adding sample totals to this case study
             unless they are verified against the live application.
-          </div>
+          </div> -->
         </section>
 
         <section class="section" id="admin-workflow">
           <div class="section-head">
-            <span class="kicker">06 / Administration</span>
-            <h2>Admin panel & member lifecycle</h2>
+            <span class="kicker" data-i18n="af.596">06 / Administration</span>
+            <h2 data-i18n="af.600">Admin panel & member lifecycle</h2>
           </div>
           <div class="feature-grid">
             <article class="card">
               <span class="number">01</span>
-              <h3>Seminar management</h3>
+              <h3 data-i18n="af.614">Seminar management</h3>
               <ul>
-                <li>Create and manage seminar or event records.</li>
-                <li>Configure event name, status, image, and description.</li>
-                <li>Set geographic eligibility or scope by province.</li>
-                <li>Choose which form fields are active for each seminar.</li>
+                <li data-i18n="af.620">Create and manage seminar or event records.</li>
+                <li data-i18n="af.624">Configure event name, status, image, and description.</li>
+                <li data-i18n="af.628">Set geographic eligibility or scope by province.</li>
+                <li data-i18n="af.632">Choose which form fields are active for each seminar.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">02</span>
-              <h3>User & priority member management</h3>
+              <h3 data-i18n="af.646">User & priority member management</h3>
               <ul>
-                <li>View user records and priority member data.</li>
-                <li>
+                <li data-i18n="af.652">View user records and priority member data.</li>
+                <li data-i18n="af.656">
                   Manage member login availability based on account status.
                 </li>
-                <li>Track membership join date and expiration date.</li>
-                <li>
+                <li data-i18n="af.660">Track membership join date and expiration date.</li>
+                <li data-i18n="af.664">
                   Provide a renewal action when the expiration date approaches.
                 </li>
               </ul>
             </article>
             <article class="card">
               <span class="number">03</span>
-              <h3>Membership period management</h3>
+              <h3 data-i18n="af.678">Membership period management</h3>
               <ul>
-                <li>Record the member's active period.</li>
-                <li>
+                <li data-i18n="af.684">Record the member's active period.</li>
+                <li data-i18n="af.688">
                   Support membership renewal and update the expiration date.
                 </li>
-                <li>
+                <li data-i18n="af.692">
                   Apply the system's membership status when a membership is not
                   renewed.
                 </li>
@@ -1246,31 +1324,31 @@
             </article>
             <article class="card">
               <span class="number">04</span>
-              <h3>Operational content</h3>
+              <h3 data-i18n="af.706">Operational content</h3>
               <ul>
-                <li>Manage event and seminar information.</li>
-                <li>Manage carousel and popup content.</li>
-                <li>Manage FAQs and certificate records.</li>
+                <li data-i18n="af.712">Manage event and seminar information.</li>
+                <li data-i18n="af.716">Manage carousel and popup content.</li>
+                <li data-i18n="af.720">Manage FAQs and certificate records.</li>
               </ul>
             </article>
           </div>
-          <div class="note">
+          <!-- <div class="note">
             <strong>Membership status wording:</strong> you mentioned that
             members can log in when their status is <strong>OPEN</strong>, and
             that an unrenewed membership changes to <strong>OPE1</strong>. I
             have not silently changed that second label; please verify whether
             the actual status value is “OPE1” or another value before publishing
             this wording.
-          </div>
+          </div> -->
         </section>
 
         <section class="section" id="attendance">
           <div class="section-head">
-            <span class="kicker">07 / Event operations</span>
-            <h2>Event attendance recording</h2>
+            <span class="kicker" data-i18n="af.738">07 / Event operations</span>
+            <h2 data-i18n="af.742">Event attendance recording</h2>
           </div>
           <div class="prose">
-            <p>
+            <p data-i18n="af.750">
               The attendance feature supports events that require member
               attendance records. The operator selects the event, enters the
               member ID, and submits a photo as supporting evidence.
@@ -1278,28 +1356,28 @@
           </div>
           <div class="flow-list" style="margin-top: 18px">
             <div class="flow-item">
-              <strong>Select an event</strong>Choose the event or activity for
-              which attendance is being recorded.
+              <strong data-i18n="af.760">Select an event</strong><span data-i18n="af.762">Choose the event or activity for
+              which attendance is being recorded.</span>
             </div>
             <div class="flow-item">
-              <strong>Identify the member</strong>Enter the member ID to
-              associate the attendance record with a member.
+              <strong data-i18n="af.768">Identify the member</strong><span data-i18n="af.770">Enter the member ID to
+              associate the attendance record with a member.</span>
             </div>
             <div class="flow-item">
-              <strong>Submit photo evidence</strong>Upload a photo as proof for
-              the attendance record.
+              <strong data-i18n="af.776">Submit photo evidence</strong><span data-i18n="af.778">Upload a photo as proof for
+              the attendance record.</span>
             </div>
           </div>
         </section>
 
         <section class="section" id="technology">
           <div class="section-head">
-            <span class="kicker">08 / Implementation</span>
-            <h2>Technology stack</h2>
+            <span class="kicker" data-i18n="af.790">08 / Implementation</span>
+            <h2 data-i18n="detail.stack">Technology stack</h2>
           </div>
           <div class="stack">
             <div class="stack-row">
-              <h3>Backend framework</h3>
+              <h3 data-i18n="tx.backendfw">Backend framework</h3>
               <ul class="tags">
                 <li>Laravel 10</li>
               </ul>
@@ -1312,26 +1390,26 @@
               </ul>
             </div>
             <div class="stack-row">
-              <h3>Interactive modules</h3>
+              <h3 data-i18n="tp.modules">Interactive modules</h3>
               <ul class="tags">
-                <li>Geographic member map</li>
-                <li>Data visualization</li>
-                <li>Dynamic registration forms</li>
+                <li data-i18n="af.846">Geographic member map</li>
+                <li data-i18n="af.850">Data visualization</li>
+                <li data-i18n="af.854">Dynamic registration forms</li>
               </ul>
             </div>
           </div>
-          <div class="note">
+          <!-- <div class="note">
             Only the technologies you have confirmed are listed. Add the map
             library, chart library, database, CSS framework, or other packages
             only after confirming the actual tools used in this project.
-          </div>
+          </div> -->
         </section>
 
         <section class="section" id="gallery">
           <div class="section-head">
-            <span class="kicker">09 / Screenshots</span>
-            <h2>Project gallery</h2>
-            <p class="prose">
+            <span class="kicker" data-i18n="af.872">09 / Screenshots</span>
+            <h2 data-i18n="detail.gallery">Project gallery</h2>
+            <p class="prose" data-i18n="tx.gallerydesc">
               Selected screens from the platform. Select an image to inspect it
               at full size.
             </p>
@@ -1350,12 +1428,11 @@
                   loading="lazy"
                   decoding="async"
                 />
-                <span class="zoom-hint">View image ↗</span>
+                <span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
               <figcaption>
-                <strong>Organization homepage</strong
-                ><span
-                  >Carousel, program kerja, popup, and other platform
+                <strong data-i18n="af.902">Organization homepage</strong
+                ><span data-i18n="af.906">Carousel, program kerja, popup, and other platform
                   links.</span
                 >
               </figcaption>
@@ -1368,7 +1445,7 @@
               <button
                 class="shot-open"
                 type="button"
-                data-full="assets/images/afi/priority-members.webp"
+                data-full="porto/afi_member.png"
                 aria-label="View priority members screenshot"
               >
                 <img
@@ -1377,12 +1454,11 @@
                   loading="lazy"
                   decoding="async"
                 />
-                <span class="zoom-hint">View image ↗</span>
+                <span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
               <figcaption>
-                <strong>Priority member showcase</strong
-                ><span
-                  >Member profile, social media, photo, and portfolio.</span
+                <strong data-i18n="af.930">Priority member showcase</strong
+                ><span data-i18n="af.934">Member profile, social media, photo, and portfolio.</span
                 >
               </figcaption>
             </figure>
@@ -1399,12 +1475,11 @@
                   loading="lazy"
                   decoding="async"
                 />
-                <span class="zoom-hint">View image ↗</span>
+                <span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
               <figcaption>
-                <strong>Geographic member distribution and analytics</strong
-                ><span
-                  >Map with province and city filters.Member totals, regional
+                <strong data-i18n="af.956">Geographic member distribution and analytics</strong
+                ><span data-i18n="af.960">Map with province and city filters.Member totals, regional
                   summaries, donut and bar charts.</span
                 >
               </figcaption>
@@ -1413,7 +1488,7 @@
               <button
                 class="shot-open"
                 type="button"
-                data-full="assets/images/afi/member-statistics.webp"
+                data-full="porto/afi_daftar.png"
                 aria-label="View member analytics screenshot"
               >
                 <img
@@ -1422,11 +1497,11 @@
                   loading="lazy"
                   decoding="async"
                 />
-                <span class="zoom-hint">View image ↗</span>
+                <span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
               <figcaption>
-                <strong>member registration</strong
-                ><span>Registrasi, Portofolio, payment.</span>
+                <strong data-i18n="af.982">member registration</strong
+                ><span data-i18n="af.986">Registrasi, Portofolio, payment.</span>
               </figcaption>
             </figure>
             <!-- <figure class="shot">
@@ -1469,9 +1544,9 @@
 
         <section class="project-end" id="project-info">
           <div>
-            <span class="kicker">Project information</span>
-            <h2>Explore Asosiasi Fotografi Indonesia</h2>
-            <p>
+            <span class="kicker" data-i18n="detail.info">Project information</span>
+            <h2 data-i18n="af.1008">Explore Asosiasi Fotografi Indonesia</h2>
+            <p data-i18n="af.1012">
               Visit the live website to explore the organization profile and
               membership platform.
             </p>
@@ -1480,26 +1555,25 @@
             class="btn btn-primary"
             href="https://asosiasi.fotografiindonesia.com/"
             target="_blank"
-            rel="noopener noreferrer"
-            >Open live website ↗</a
+            rel="noopener noreferrer" data-i18n="af.1018">Open live website ↗</a
           >
         </section>
 
-        <nav class="pager" aria-label="Other portfolio projects">
+        <nav class="pager" aria-label="Other portfolio projects" data-i18n-aria="detail.pageraria">
           <a href="detail-tictax.html"
-            ><small>← Previous project</small><strong>Tictax</strong></a
+            ><small data-i18n="detail.prev">← Previous project</small><strong>Tictax</strong></a
           >
           <a href="detail-tokopoto.html" style="text-align: right"
-            ><small>Next project →</small><strong>Tokopoto</strong></a
+            ><small data-i18n="detail.next">Next project →</small><strong>Tokopoto</strong></a
           >
         </nav>
       </main>
 
-      <dialog class="lightbox" id="imageLightbox" aria-label="Image preview">
+      <dialog class="lightbox" id="imageLightbox" aria-label="Image preview" data-i18n-aria="detail.preview">
         <button
           class="lightbox-close"
           type="button"
-          aria-label="Close image preview"
+          aria-label="Close image preview" data-i18n-aria="detail.close"
         >
           ×
         </button>
@@ -1508,7 +1582,7 @@
       </dialog>
 
       <footer>
-        © <span id="year">2026</span> Nur Akhmad Rahmanto · Portfolio
+        © <span id="year">2026</span> <span data-i18n="detail.portfolio">Nur Akhmad Rahmanto · Portfolio</span>
       </footer>
     </div>
     <script>
@@ -1564,5 +1638,7 @@
         if (event.key === "Escape") closePreview();
       });
     </script>
+    <script src="lang.js"></script>
+    <script src="detail.js"></script>
   </body>
 </html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-page="tp">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,6 +15,14 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") || "dark";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
     <style>
       :root {
         color-scheme: light dark;
@@ -737,6 +745,70 @@
       footer {
         border-top: 1px solid var(--line);
       }
+
+      /* MODE TERANG (warna sama dengan index.html) */
+      :root {
+        --img-bg: #0b0b0b;
+        --on-accent: #171512;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --bg: #f7f5f0;
+        --surface: #ffffff;
+        --soft: #ece8df;
+        --text: #1c1a17;
+        --muted: #57534c;
+        --line: #ddd8cd;
+        --accent: #76592a;
+        --accent-strong: #5f4720;
+        --accent-soft: #f0e9da;
+        --img-bg: #ece8df;
+        --on-accent: #ffffff;
+      }
+      .btn-primary,
+      .btn-primary:hover {
+        color: var(--on-accent);
+      }
+      .cover-open,
+      .shot-open,
+      .cover-open img,
+      .shot-open img,
+      .placeholder {
+        background: var(--img-bg);
+      }
+      html[lang="id"] .image-open.image-failed:after {
+        content: "Gambar tidak ditemukan — periksa lokasi file";
+      }
+
+      /* TOMBOL BAHASA & TEMA */
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .toggles {
+        display: flex;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .toggle {
+        height: 34px;
+        min-width: 40px;
+        padding: 0 10px;
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .toggle:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
       @media (max-width: 760px) {
         .container {
           width: min(100% - 36px, var(--max));
@@ -918,19 +990,23 @@
   </head>
   <body>
     <div class="container">
-      <nav class="topbar" aria-label="Main navigation">
-        <a class="back" href="index.html#projects">← Back to all projects</a>
+      <nav class="topbar" aria-label="Main navigation" data-i18n-aria="detail.navaria">
+        <a class="back" href="index.html#projects" data-i18n="detail.back">← Back to all projects</a>
+        <div class="toggles">
+          <button type="button" class="toggle" id="langToggle">EN</button>
+          <button type="button" class="toggle" id="themeToggle">☀️</button>
+        </div>
       </nav>
 
       <main>
         <header class="hero">
-          <span class="eyebrow">Selected Work · E-Commerce Platform</span>
+          <span class="eyebrow" data-i18n="tp.eyebrow">Selected Work · E-Commerce Platform</span>
           <h1>Tokopoto</h1>
-          <p class="subtitle">
+          <p class="subtitle" data-i18n="tp.subtitle">
             Website penjualan bergaya marketplace dengan katalog produk, filter,
             varian, keranjang, dan pembayaran melalui Midtrans.
           </p>
-          <p class="hero-desc">
+          <p class="hero-desc" data-i18n="tp.herodesc">
             Tokopoto dirancang dengan alur belanja yang familiar seperti Shopee
             dan Tokopedia: homepage dengan carousel dan kategori, halaman produk
             dengan filter di sisi kiri, detail produk dengan varian, keranjang,
@@ -944,8 +1020,7 @@
               class="btn btn-primary"
               href="https://tokopoto.com/"
               target="_blank"
-              rel="noopener noreferrer"
-              >Visit live website ↗</a
+              rel="noopener noreferrer" data-i18n="detail.visit">Visit live website ↗</a
             >
           </div>
           <figure class="cover">
@@ -953,31 +1028,31 @@
               class="cover-open image-open"
               type="button"
               data-full="porto/tokopoto.png"
-              aria-label="View Tokopoto homepage"
+              aria-label="View Tokopoto homepage" data-i18n-aria="tp.coveraria"
             >
               <img
                 src="porto/tokopoto.png"
                 alt="Tokopoto homepage"
                 loading="eager"
                 decoding="async"
-              /><span class="zoom-hint">View image ↗</span>
+              /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
             </button>
           </figure>
           <dl class="facts">
             <div class="fact">
-              <dt>My role</dt>
+              <dt data-i18n="detail.myrole">My role</dt>
               <dd>Full Stack Web Developer</dd>
             </div>
             <div class="fact">
-              <dt>Category</dt>
+              <dt data-i18n="detail.category">Category</dt>
               <dd>E-Commerce / Marketplace</dd>
             </div>
             <div class="fact">
-              <dt>Payment</dt>
+              <dt data-i18n="tp.payment">Payment</dt>
               <dd>Midtrans</dd>
             </div>
             <div class="fact">
-              <dt>User roles</dt>
+              <dt data-i18n="detail.userroles">User roles</dt>
               <dd>Admin · Buyer</dd>
             </div>
           </dl>
@@ -985,22 +1060,22 @@
 
         <section class="section" id="overview">
           <div class="section-head">
-            <span class="kicker">01 / Overview</span>
-            <h2>About the project</h2>
+            <span class="kicker" data-i18n="detail.overview">01 / Overview</span>
+            <h2 data-i18n="detail.about">About the project</h2>
           </div>
           <div class="prose">
-            <p class="lead">
+            <p class="lead" data-i18n="tp.lead">
               Tokopoto adalah website penjualan dengan pengalaman berbelanja
               seperti marketplace pada umumnya, mulai dari menjelajahi produk
               hingga melakukan pembayaran.
             </p>
-            <p>
+            <p data-i18n="tp.about1">
               Pengunjung dapat melihat homepage dengan carousel, kategori, dan
               produk, lalu menelusuri katalog melalui filter kategori, harga,
               dan rating. Produk yang memiliki beberapa varian menampilkan
               pilihan varian pada halaman detail.
             </p>
-            <p>
+            <p data-i18n="tp.about2">
               Untuk membeli, pengguna harus login terlebih dahulu agar data
               pesanan tidak tertukar dan produk dapat dimasukkan ke keranjang.
               Pembeli kemudian mengisi data alamat dan menyelesaikan pembayaran
@@ -1010,20 +1085,18 @@
           </div>
           <div class="stat-strip">
             <div class="stat-box">
-              <strong>Marketplace-style catalog</strong
-              ><span
-                >Filter kategori, harga, dan rating di sisi kiri, produk di
+              <strong data-i18n="tp.stat1">Marketplace-style catalog</strong
+              ><span data-i18n="tp.stat1d">Filter kategori, harga, dan rating di sisi kiri, produk di
                 tengah.</span
               >
             </div>
             <div class="stat-box">
-              <strong>Product variants</strong
-              ><span>Pilihan varian muncul pada produk yang memilikinya.</span>
+              <strong data-i18n="tp.stat2">Product variants</strong
+              ><span data-i18n="tp.stat2d">Pilihan varian muncul pada produk yang memilikinya.</span>
             </div>
             <div class="stat-box">
-              <strong>Midtrans payment</strong
-              ><span
-                >Alur checkout dari keranjang, alamat, hingga pembayaran.</span
+              <strong data-i18n="tp.stat3">Midtrans payment</strong
+              ><span data-i18n="tp.stat3d">Alur checkout dari keranjang, alamat, hingga pembayaran.</span
               >
             </div>
           </div>
@@ -1031,132 +1104,132 @@
 
         <section class="section" id="role">
           <div class="section-head">
-            <span class="kicker">02 / Contribution</span>
-            <h2>My role &amp; responsibilities</h2>
+            <span class="kicker" data-i18n="detail.contribution">02 / Contribution</span>
+            <h2 data-i18n="detail.responsibilities">My role &amp; responsibilities</h2>
           </div>
-          <p class="prose">
+          <p class="prose" data-i18n="tp.roleintro">
             Saya mengerjakan sisi frontend dan backend, dari tampilan katalog
             hingga proses transaksi dan admin panel.
           </p>
           <div class="role-grid" style="margin-top: 18px">
             <article class="card">
               <span class="number">01</span>
-              <h3>Storefront development</h3>
-              <p>
+              <h3 data-i18n="tp.r1">Storefront development</h3>
+              <p data-i18n="tp.r1d">
                 Membangun homepage dengan carousel, kategori produk, dan daftar
                 produk.
               </p>
             </article>
             <article class="card">
               <span class="number">02</span>
-              <h3>Product catalog &amp; filters</h3>
-              <p>
+              <h3 data-i18n="tp.r2">Product catalog &amp; filters</h3>
+              <p data-i18n="tp.r2d">
                 Membuat halaman produk bergaya marketplace dengan filter
                 kategori, harga, dan rating.
               </p>
             </article>
             <article class="card">
               <span class="number">03</span>
-              <h3>Product detail &amp; variants</h3>
-              <p>
+              <h3 data-i18n="tp.pdv">Product detail &amp; variants</h3>
+              <p data-i18n="tp.r3d">
                 Menampilkan detail produk beserta pilihan varian bila tersedia.
               </p>
             </article>
             <article class="card">
               <span class="number">04</span>
-              <h3>Authentication &amp; roles</h3>
-              <p>
+              <h3 data-i18n="tp.r4">Authentication &amp; roles</h3>
+              <p data-i18n="tp.r4d">
                 Mengimplementasikan login wajib untuk pembelian dengan dua
                 peran: admin dan buyer.
               </p>
             </article>
             <article class="card">
               <span class="number">05</span>
-              <h3>Cart &amp; checkout</h3>
-              <p>
+              <h3 data-i18n="tp.cart">Cart &amp; checkout</h3>
+              <p data-i18n="tp.r5d">
                 Mengembangkan keranjang belanja dan pengisian data alamat
                 pengiriman.
               </p>
             </article>
             <article class="card">
               <span class="number">06</span>
-              <h3>Payment integration</h3>
-              <p>Mengintegrasikan pembayaran melalui Midtrans.</p>
+              <h3 data-i18n="tp.r6">Payment integration</h3>
+              <p data-i18n="tp.r6d">Mengintegrasikan pembayaran melalui Midtrans.</p>
             </article>
             <article class="card">
               <span class="number">07</span>
-              <h3>Admin panel</h3>
-              <p>Membangun manajemen transaksi dan produk untuk admin.</p>
+              <h3 data-i18n="tp.admin">Admin panel</h3>
+              <p data-i18n="tp.r7d">Membangun manajemen transaksi dan produk untuk admin.</p>
             </article>
           </div>
         </section>
 
         <section class="section" id="features">
           <div class="section-head">
-            <span class="kicker">03 / Product capabilities</span>
-            <h2>Key features</h2>
+            <span class="kicker" data-i18n="detail.capabilities">03 / Product capabilities</span>
+            <h2 data-i18n="detail.features">Key features</h2>
           </div>
           <div class="feature-grid">
             <article class="card">
               <span class="number">01</span>
-              <h3>Homepage</h3>
+              <h3 data-i18n="tp.home">Homepage</h3>
               <ul>
-                <li>
+                <li data-i18n="tp.f1a">
                   Carousel yang berfungsi sebagai section pengarah ke produk.
                 </li>
-                <li>Section kategori produk.</li>
-                <li>Daftar produk pada homepage.</li>
+                <li data-i18n="tp.f1b">Section kategori produk.</li>
+                <li data-i18n="tp.f1c">Daftar produk pada homepage.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">02</span>
-              <h3>Product listing</h3>
+              <h3 data-i18n="tp.listing">Product listing</h3>
               <ul>
-                <li>Tata letak seperti Shopee dan Tokopedia.</li>
-                <li>
+                <li data-i18n="tp.f2a">Tata letak seperti Shopee dan Tokopedia.</li>
+                <li data-i18n="tp.f2b">
                   Sidebar kiri: filter berdasarkan kategori, harga, dan rating.
                 </li>
-                <li>Daftar produk di bagian tengah.</li>
+                <li data-i18n="tp.f2c">Daftar produk di bagian tengah.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">03</span>
-              <h3>Product detail &amp; variants</h3>
+              <h3 data-i18n="tp.pdv">Product detail &amp; variants</h3>
               <ul>
-                <li>Halaman detail untuk setiap produk.</li>
-                <li>
+                <li data-i18n="tp.f3a">Halaman detail untuk setiap produk.</li>
+                <li data-i18n="tp.f3b">
                   Pilihan varian muncul ketika produk memiliki beberapa varian.
                 </li>
-                <li>
+                <li data-i18n="tp.f3c">
                   Pengalaman memilih varian seperti marketplace pada umumnya.
                 </li>
               </ul>
             </article>
             <article class="card">
               <span class="number">04</span>
-              <h3>Authentication</h3>
+              <h3 data-i18n="tp.auth">Authentication</h3>
               <ul>
-                <li>Pembelian mengharuskan pengguna login.</li>
-                <li>Data pesanan terikat pada akun sehingga tidak tertukar.</li>
-                <li>Keranjang tersimpan per pengguna.</li>
+                <li data-i18n="tp.f4a">Pembelian mengharuskan pengguna login.</li>
+                <li data-i18n="tp.f4b">Data pesanan terikat pada akun sehingga tidak tertukar.</li>
+                <li data-i18n="tp.f4c">Keranjang tersimpan per pengguna.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">05</span>
-              <h3>Cart &amp; checkout</h3>
+              <h3 data-i18n="tp.cart">Cart &amp; checkout</h3>
               <ul>
-                <li>Memasukkan produk ke keranjang.</li>
-                <li>Mengisi data alamat.</li>
-                <li>Melanjutkan ke pembayaran.</li>
+                <li data-i18n="tp.f5a">Memasukkan produk ke keranjang.</li>
+                <li data-i18n="tp.f5b">Mengisi data alamat.</li>
+                <li data-i18n="tp.f5c">Melanjutkan ke pembayaran.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">06</span>
-              <h3>Payment &amp; administration</h3>
+              <h3 data-i18n="tp.payadmin">Payment &amp; administration</h3>
               <ul>
-                <li>Pembayaran melalui Midtrans.</li>
-                <li>Admin panel untuk manajemen transaksi.</li>
-                <li>Admin panel untuk manajemen produk.</li>
+                <li data-i18n="tp.g7d">Pembayaran melalui Midtrans.</li>
+                <li data-i18n="tp.f6b">Admin panel untuk manajemen transaksi.</li>
+                <li data-i18n="tp.f6c">Admin panel untuk manajemen produk.</li>
               </ul>
             </article>
           </div>
@@ -1164,86 +1237,86 @@
 
         <section class="section" id="purchase-flow">
           <div class="section-head">
-            <span class="kicker">04 / Buyer journey</span>
-            <h2>Purchase flow</h2>
+            <span class="kicker" data-i18n="detail.journey">04 / Buyer journey</span>
+            <h2 data-i18n="tp.flow">Purchase flow</h2>
           </div>
           <div class="flow-list">
             <div class="flow-item">
-              <strong>Browse products</strong>Pengunjung menjelajahi homepage,
+              <strong data-i18n="tp.s1">Browse products</strong><span data-i18n="tp.s1d">Pengunjung menjelajahi homepage,
               kategori, dan halaman produk dengan filter kategori, harga, dan
-              rating.
+              rating.</span>
             </div>
             <div class="flow-item">
-              <strong>Choose product &amp; variant</strong>Pengunjung membuka
-              detail produk dan memilih varian bila tersedia.
+              <strong data-i18n="tp.s2">Choose product &amp; variant</strong><span data-i18n="tp.s2d">Pengunjung membuka
+              detail produk dan memilih varian bila tersedia.</span>
             </div>
             <div class="flow-item">
-              <strong>Login</strong>Untuk membeli, pengguna login terlebih
+              <strong data-i18n="tp.login">Login</strong><span data-i18n="tp.s3d">Untuk membeli, pengguna login terlebih
               dahulu agar data tidak tertukar dan produk dapat dimasukkan ke
-              keranjang.
+              keranjang.</span>
             </div>
             <div class="flow-item">
-              <strong>Add to cart</strong>Produk yang dipilih dimasukkan ke
-              keranjang pembeli.
+              <strong data-i18n="tp.s4">Add to cart</strong><span data-i18n="tp.s4d">Produk yang dipilih dimasukkan ke
+              keranjang pembeli.</span>
             </div>
             <div class="flow-item">
-              <strong>Fill in address</strong>Pembeli mengisi data alamat untuk
-              pesanan.
+              <strong data-i18n="tp.s5">Fill in address</strong><span data-i18n="tp.s5d">Pembeli mengisi data alamat untuk
+              pesanan.</span>
             </div>
             <div class="flow-item">
-              <strong>Pay with Midtrans</strong>Pembeli menyelesaikan pembayaran
-              melalui Midtrans.
+              <strong data-i18n="tp.s6">Pay with Midtrans</strong><span data-i18n="tp.s6d">Pembeli menyelesaikan pembayaran
+              melalui Midtrans.</span>
             </div>
           </div>
         </section>
 
         <section class="section" id="admin">
           <div class="section-head">
-            <span class="kicker">05 / Administration</span>
-            <h2>Admin panel &amp; user roles</h2>
+            <span class="kicker" data-i18n="detail.administration">05 / Administration</span>
+            <h2 data-i18n="tp.adminroles">Admin panel &amp; user roles</h2>
           </div>
           <div class="feature-grid">
             <article class="card">
               <span class="number">01</span>
-              <h3>Transaction management</h3>
+              <h3 data-i18n="tp.trx">Transaction management</h3>
               <ul>
-                <li>Mengelola dan memantau transaksi pembelian.</li>
+                <li data-i18n="tp.a1">Mengelola dan memantau transaksi pembelian.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">02</span>
-              <h3>Product management</h3>
+              <h3 data-i18n="tp.prodm">Product management</h3>
               <ul>
-                <li>Mengelola data produk yang ditampilkan di storefront.</li>
+                <li data-i18n="tp.a2">Mengelola data produk yang ditampilkan di storefront.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">03</span>
-              <h3>User roles</h3>
+              <h3 data-i18n="detail.userroles">User roles</h3>
               <ul>
-                <li><strong>Admin:</strong> mengakses admin panel.</li>
+                <li><strong>Admin:</strong> <span data-i18n="tp.a3">mengakses admin panel.</span></li>
                 <li>
-                  <strong>Buyer:</strong> berbelanja, menggunakan keranjang, dan
-                  melakukan pembayaran.
+                  <strong>Buyer:</strong> <span data-i18n="tp.a4">berbelanja, menggunakan keranjang, dan
+                  melakukan pembayaran.</span>
                 </li>
               </ul>
             </article>
           </div>
           <div class="note">
-            <strong>Cakupan admin panel:</strong> admin panel difokuskan pada
+            <strong data-i18n="tp.scope">Cakupan admin panel:</strong> <span data-i18n="tp.scoped">admin panel difokuskan pada
             transaksi dan produk. Peran pengguna dibatasi pada dua tipe, yaitu
-            admin dan buyer.
+            admin dan buyer.</span>
           </div>
         </section>
 
         <section class="section" id="technology">
           <div class="section-head">
-            <span class="kicker">06 / Implementation</span>
-            <h2>Technology stack</h2>
+            <span class="kicker" data-i18n="detail.implementation">06 / Implementation</span>
+            <h2 data-i18n="detail.stack">Technology stack</h2>
           </div>
           <div class="stack">
             <div class="stack-row">
-              <h3>Payment gateway</h3>
+              <h3 data-i18n="tp.gateway">Payment gateway</h3>
               <ul class="tags">
                 <li>Midtrans</li>
               </ul>
@@ -1262,26 +1335,26 @@
               </ul>
             </div>
             <div class="stack-row">
-              <h3>UI interaction</h3>
+              <h3 data-i18n="tp.ui">UI interaction</h3>
               <ul class="tags">
                 <li>React</li>
                 <li>Alpine.js</li>
               </ul>
             </div>
             <div class="stack-row">
-              <h3>CSS framework</h3>
+              <h3 data-i18n="tp.cssfw">CSS framework</h3>
               <ul class="tags">
                 <li>Tailwind CSS</li>
                 <li>Material UI</li>
               </ul>
             </div>
             <div class="stack-row">
-              <h3>Interactive modules</h3>
+              <h3 data-i18n="tp.modules">Interactive modules</h3>
               <ul class="tags">
-                <li>Product filters</li>
-                <li>Product variants</li>
-                <li>Shopping cart</li>
-                <li>Role-based access</li>
+                <li data-i18n="tp.filters">Product filters</li>
+                <li data-i18n="tp.stat2">Product variants</li>
+                <li data-i18n="tp.shopcart">Shopping cart</li>
+                <li data-i18n="tp.rbac">Role-based access</li>
               </ul>
             </div>
           </div>
@@ -1289,8 +1362,8 @@
 
         <section class="section" id="gallery">
           <div class="section-head">
-            <span class="kicker">07 / Screenshots</span>
-            <h2>Project gallery</h2>
+            <span class="kicker" data-i18n="detail.screens">07 / Screenshots</span>
+            <h2 data-i18n="detail.gallery">Project gallery</h2>
           </div>
           <div class="gallery">
             <figure class="shot">
@@ -1305,12 +1378,12 @@
                   alt="Homepage"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Homepage</strong
-                ><span>Carousel, kategori produk, dan daftar produk.</span>
+                <strong data-i18n="tp.home">Homepage</strong
+                ><span data-i18n="tp.g1d">Carousel, kategori produk, dan daftar produk.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1325,12 +1398,12 @@
                   alt="Product Listing"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Product Listing</strong
-                ><span>Filter kategori, harga, rating, dan daftar produk.</span>
+                <strong data-i18n="tp.g2">Product Listing</strong
+                ><span data-i18n="tp.g2d">Filter kategori, harga, rating, dan daftar produk.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1345,12 +1418,12 @@
                   alt="Product Detail"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Product Detail</strong
-                ><span>Detail produk dan pilihan varian.</span>
+                <strong data-i18n="tp.g3">Product Detail</strong
+                ><span data-i18n="tp.g3d">Detail produk dan pilihan varian.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1365,11 +1438,11 @@
                   alt="Login"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Login</strong><span>Login wajib sebelum membeli.</span>
+                <strong data-i18n="tp.login">Login</strong><span data-i18n="tp.g4d">Login wajib sebelum membeli.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1384,12 +1457,12 @@
                   alt="Shopping Cart"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Shopping Cart</strong
-                ><span>Produk di keranjang pembeli.</span>
+                <strong data-i18n="tp.g5">Shopping Cart</strong
+                ><span data-i18n="tp.g5d">Produk di keranjang pembeli.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1404,11 +1477,11 @@
                   alt="Address Form"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Address Form</strong><span>Pengisian data alamat.</span>
+                <strong data-i18n="tp.g6">Address Form</strong><span data-i18n="tp.g6d">Pengisian data alamat.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1423,12 +1496,12 @@
                   alt="Midtrans Payment"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Midtrans Payment</strong
-                ><span>Pembayaran melalui Midtrans.</span>
+                <strong data-i18n="tp.g7">Midtrans Payment</strong
+                ><span data-i18n="tp.g7d">Pembayaran melalui Midtrans.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1443,12 +1516,12 @@
                   alt="Transaction Management"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Transaction Management</strong
-                ><span>Daftar dan pengelolaan transaksi.</span>
+                <strong data-i18n="tp.g8">Transaction Management</strong
+                ><span data-i18n="tp.g8d">Daftar dan pengelolaan transaksi.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1463,12 +1536,12 @@
                   alt="Product Management"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Product Management</strong
-                ><span>Daftar dan pengelolaan produk.</span>
+                <strong data-i18n="tp.g9">Product Management</strong
+                ><span data-i18n="tp.g9d">Daftar dan pengelolaan produk.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1483,12 +1556,12 @@
                   alt="Product Form"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Product Form</strong
-                ><span>Form tambah/ubah produk beserta varian.</span>
+                <strong data-i18n="tp.g10">Product Form</strong
+                ><span data-i18n="tp.g10d">Form tambah/ubah produk beserta varian.</span>
               </figcaption>
             </figure>
           </div>
@@ -1496,29 +1569,29 @@
 
         <section class="project-end" id="project-info">
           <div>
-            <span class="kicker">Project information</span>
+            <span class="kicker" data-i18n="detail.info">Project information</span>
             <h2>Tokopoto</h2>
-            <p>
+            <p data-i18n="tp.end">
               Website penjualan bergaya marketplace dengan alur belanja lengkap
               dan pembayaran Midtrans.
             </p>
           </div>
         </section>
 
-        <nav class="pager" aria-label="Other portfolio projects">
+        <nav class="pager" aria-label="Other portfolio projects" data-i18n-aria="detail.pageraria">
           <a href="detail-majalah-mata.html"
-            ><small>← Previous project</small><strong>Majalah MATA</strong></a
+            ><small data-i18n="detail.prev">← Previous project</small><strong>Majalah MATA</strong></a
           >
           <a href="detail-tictax.html" style="text-align: right"
-            ><small>Next project →</small><strong>Tictax</strong></a
+            ><small data-i18n="detail.next">Next project →</small><strong>Tictax</strong></a
           >
         </nav>
       </main>
-      <dialog class="lightbox" id="imageLightbox" aria-label="Image preview">
+      <dialog class="lightbox" id="imageLightbox" aria-label="Image preview" data-i18n-aria="detail.preview">
         <button
           class="lightbox-close"
           type="button"
-          aria-label="Close image preview"
+          aria-label="Close image preview" data-i18n-aria="detail.close"
         >
           ×
         </button>
@@ -1526,7 +1599,7 @@
         <p class="lightbox-caption" id="lightboxCaption"></p>
       </dialog>
       <footer>
-        © <span id="year">2026</span> Nur Akhmad Rahmanto · Portfolio
+        © <span id="year">2026</span> <span data-i18n="detail.portfolio">Nur Akhmad Rahmanto · Portfolio</span>
       </footer>
     </div>
     <script>
@@ -1554,10 +1627,10 @@
           previewImage.src = button.dataset.full;
           previewImage.alt = image.alt;
           previewCaption.textContent =
-            button
-              .closest("figure")
-              ?.querySelector("figcaption")
-              ?.textContent?.trim() || image.alt;
+            Array.from(
+              button.closest("figure")?.querySelectorAll("figcaption > *") || [],
+              (el) => el.textContent.trim(),
+            ).join(" — ") || image.alt;
           lightbox.showModal();
           closeButton.focus();
         });
@@ -1577,5 +1650,7 @@
         if (event.key === "Escape") closePreview();
       });
     </script>
+    <script src="lang.js"></script>
+    <script src="detail.js"></script>
   </body>
 </html>

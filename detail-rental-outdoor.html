@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-page="ro">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,6 +15,14 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") || "dark";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
     <style>
       :root {
         color-scheme: light dark;
@@ -914,24 +922,92 @@
           grid-template-columns: 1fr !important;
         }
       }
+
+      /* MODE TERANG (warna sama dengan index.html) */
+      :root {
+        --img-bg: #0b0b0b;
+        --on-accent: #171512;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --bg: #f7f5f0;
+        --surface: #ffffff;
+        --soft: #ece8df;
+        --text: #1c1a17;
+        --muted: #57534c;
+        --line: #ddd8cd;
+        --accent: #76592a;
+        --accent-strong: #5f4720;
+        --accent-soft: #f0e9da;
+        --img-bg: #ece8df;
+        --on-accent: #ffffff;
+      }
+      .btn-primary,
+      .btn-primary:hover {
+        color: var(--on-accent);
+      }
+      .cover-open,
+      .shot-open,
+      .cover-open img,
+      .shot-open img,
+      .placeholder {
+        background: var(--img-bg);
+      }
+      html[lang="id"] .image-open.image-failed:after {
+        content: "Gambar tidak ditemukan — periksa lokasi file";
+      }
+
+      /* TOMBOL BAHASA & TEMA */
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .toggles {
+        display: flex;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .toggle {
+        height: 34px;
+        min-width: 40px;
+        padding: 0 10px;
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .toggle:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
     </style>
   </head>
   <body>
     <div class="container">
-      <nav class="topbar" aria-label="Main navigation">
-        <a class="back" href="index.html#projects">← Back to all projects</a>
+      <nav class="topbar" aria-label="Main navigation" data-i18n-aria="detail.navaria">
+        <a class="back" href="index.html#projects" data-i18n="detail.back">← Back to all projects</a>
+        <div class="toggles">
+          <button type="button" class="toggle" id="langToggle">EN</button>
+          <button type="button" class="toggle" id="themeToggle">☀️</button>
+        </div>
       </nav>
 
       <main>
         <header class="hero">
-          <span class="eyebrow">Selected Work · Rental Management System</span>
-          <h1>Sistem Penyewaan Alat Outdoor</h1>
-          <p class="subtitle">
+          <span class="eyebrow" data-i18n="ro.18">Selected Work · Rental Management System</span>
+          <h1 data-i18n="ro.22">Sistem Penyewaan Alat Outdoor</h1>
+          <p class="subtitle" data-i18n="ro.26">
             Platform terintegrasi untuk penyewaan dan penjualan alat outdoor,
             dari pemesanan online maupun walk-in hingga pengembalian dan
             pembukuan.
           </p>
-          <p class="hero-desc">
+          <p class="hero-desc" data-i18n="ro.30">
             Mengelola seluruh siklus bisnis penyewaan: katalog dan paket
             bundling, pengecekan stok berdasarkan tanggal, transaksi, pembayaran
             dan kwitansi, pengembalian dengan checklist, denda, hingga laporan
@@ -942,8 +1018,7 @@
               class="btn btn-primary"
               href="#"
               target="_blank"
-              rel="noopener noreferrer"
-              >Visit live website ↗</a
+              rel="noopener noreferrer" data-i18n="detail.visit">Visit live website ↗</a
             >
           </div>
           <figure class="cover">
@@ -951,77 +1026,74 @@
               class="cover-open image-open"
               type="button"
               data-full="porto/rental_home.png"
-              aria-label="View Dashboard sistem penyewaan alat outdoor"
+              aria-label="View Dashboard sistem penyewaan alat outdoor" data-i18n-aria="ro.coveraria"
             >
               <img
                 src="porto/rental_home.png"
                 alt="Dashboard sistem penyewaan alat outdoor"
                 loading="eager"
                 decoding="async"
-              /><span class="zoom-hint">View image ↗</span>
+              /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
             </button>
           </figure>
           <dl class="facts">
             <div class="fact">
-              <dt>My role</dt>
+              <dt data-i18n="detail.myrole">My role</dt>
               <dd>Full Stack Web Developer</dd>
             </div>
             <div class="fact">
-              <dt>Category</dt>
-              <dd>Rental &amp; Inventory Management</dd>
+              <dt data-i18n="detail.category">Category</dt>
+              <dd data-i18n="ro.76">Rental &amp; Inventory Management</dd>
             </div>
             <div class="fact">
-              <dt>Channels</dt>
+              <dt data-i18n="ro.84">Channels</dt>
               <dd>Online · Walk-in</dd>
             </div>
             <div class="fact">
-              <dt>Staff roles</dt>
-              <dd>Admin · Cashier · Inventory · Finance</dd>
+              <dt data-i18n="ro.96">Staff roles</dt>
+              <dd data-i18n="ro.100">Admin · Cashier · Inventory · Finance</dd>
             </div>
           </dl>
         </header>
 
         <section class="section" id="overview">
           <div class="section-head">
-            <span class="kicker">01 / Overview</span>
-            <h2>About the project</h2>
+            <span class="kicker" data-i18n="detail.overview">01 / Overview</span>
+            <h2 data-i18n="detail.about">About the project</h2>
           </div>
           <div class="prose">
-            <p class="lead">
+            <p class="lead" data-i18n="ro.126">
               Website ini mengelola bisnis penyewaan dan penjualan alat outdoor,
               dengan fokus utama pada penyewaan, serta menangani transaksi
               online maupun langsung di toko (walk-in).
             </p>
-            <p>
+            <p data-i18n="ro.130">
               Sistem terdiri dari dua bagian utama. Customer melihat katalog,
               memilih alat atau paket, dan melakukan pemesanan. Admin mengelola
               aktivitas penyewaan, inventaris, pengembalian, pembayaran, dan
               keuangan.
             </p>
-            <p>
+            <p data-i18n="ro.134">
               Seluruh transaksi online dan offline tercatat dalam satu sistem
               inventaris dan keuangan.
             </p>
           </div>
           <div class="stat-strip">
             <div class="stat-box">
-              <strong>Date-based availability</strong
-              ><span
-                >Stok dihitung berdasarkan rentang tanggal sewa, bukan hanya
+              <strong data-i18n="ro.144">Date-based availability</strong
+              ><span data-i18n="ro.148">Stok dihitung berdasarkan rentang tanggal sewa, bukan hanya
                 barang yang sedang keluar.</span
               >
             </div>
             <div class="stat-box">
-              <strong>Return checklist</strong
-              ><span
-                >Pengembalian per barang, termasuk pengembalian sebagian, rusak,
+              <strong data-i18n="ro.156">Return checklist</strong
+              ><span data-i18n="ro.160">Pengembalian per barang, termasuk pengembalian sebagian, rusak,
                 dan hilang.</span
               >
             </div>
             <div class="stat-box">
-              <strong>Integrated bookkeeping</strong
-              ><span
-                >Pemasukan, pengeluaran, laba, dan arus kas dari satu
+              <strong data-i18n="ro.168">Integrated bookkeeping</strong
+              ><span data-i18n="ro.172">Pemasukan, pengeluaran, laba, dan arus kas dari satu
                 sistem.</span
               >
             </div>
@@ -1030,109 +1102,109 @@
 
         <section class="section" id="features">
           <div class="section-head">
-            <span class="kicker">02 / Product capabilities</span>
-            <h2>Key features</h2>
+            <span class="kicker" data-i18n="ro.186">02 / Product capabilities</span>
+            <h2 data-i18n="detail.features">Key features</h2>
           </div>
           <div class="feature-grid">
             <article class="card">
               <span class="number">01</span>
-              <h3>Product &amp; category management</h3>
+              <h3 data-i18n="ro.204">Product &amp; category management</h3>
               <ul>
-                <li>
+                <li data-i18n="ro.210">
                   Data alat berdasarkan kategori: individu, kelompok, dan
                   perlengkapan lain.
                 </li>
-                <li>
+                <li data-i18n="ro.214">
                   Nama, foto, deskripsi, harga sewa, harga jual, dan stok.
                 </li>
-                <li>Kondisi dan kelayakan alat.</li>
+                <li data-i18n="ro.218">Kondisi dan kelayakan alat.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">02</span>
-              <h3>Bundling packages</h3>
+              <h3 data-i18n="ro.232">Bundling packages</h3>
               <ul>
-                <li>
+                <li data-i18n="ro.238">
                   Paket dari kombinasi beberapa alat: individu, berdua,
                   kelompok, dan custom.
                 </li>
-                <li>Nama paket, harga, durasi, dan isi paket.</li>
-                <li>
+                <li data-i18n="ro.242">Nama paket, harga, durasi, dan isi paket.</li>
+                <li data-i18n="ro.246">
                   Stok paket mengikuti ketersediaan seluruh alat komponennya.
                 </li>
               </ul>
             </article>
             <article class="card">
               <span class="number">03</span>
-              <h3>Rental management</h3>
+              <h3 data-i18n="ro.260">Rental management</h3>
               <ul>
-                <li>Penyewaan online dan langsung di tempat.</li>
-                <li>Beberapa jenis barang dalam satu transaksi.</li>
-                <li>
+                <li data-i18n="ro.266">Penyewaan online dan langsung di tempat.</li>
+                <li data-i18n="ro.270">Beberapa jenis barang dalam satu transaksi.</li>
+                <li data-i18n="ro.274">
                   Data nama, WhatsApp, alamat, tanggal sewa dan kembali, serta
                   catatan.
                 </li>
-                <li>Pengambilan di toko dan COD untuk wilayah tertentu.</li>
-                <li>Biaya dihitung dari jumlah barang dan durasi.</li>
-                <li>
+                <li data-i18n="ro.278">Pengambilan di toko dan COD untuk wilayah tertentu.</li>
+                <li data-i18n="ro.282">Biaya dihitung dari jumlah barang dan durasi.</li>
+                <li data-i18n="ro.286">
                   Status transaksi dari menunggu konfirmasi hingga selesai.
                 </li>
               </ul>
             </article>
             <article class="card">
               <span class="number">04</span>
-              <h3>Inventory management</h3>
+              <h3 data-i18n="ro.300">Inventory management</h3>
               <ul>
-                <li>
+                <li data-i18n="ro.306">
                   Total kepemilikan, tersedia, dipesan, disewa, rusak, hilang,
                   dan perawatan.
                 </li>
-                <li>Kode identitas unik untuk setiap alat.</li>
-                <li>
+                <li data-i18n="ro.310">Kode identitas unik untuk setiap alat.</li>
+                <li data-i18n="ro.314">
                   Stok diperbarui otomatis dari transaksi dan pengembalian.
                 </li>
-                <li>
+                <li data-i18n="ro.318">
                   Cek ketersediaan berdasarkan rentang tanggal dan pencegahan
                   pemesanan melebihi stok.
                 </li>
-                <li>Riwayat keluar masuk barang.</li>
+                <li data-i18n="ro.322">Riwayat keluar masuk barang.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">05</span>
-              <h3>Returns &amp; late fees</h3>
+              <h3 data-i18n="ro.336">Returns &amp; late fees</h3>
               <ul>
-                <li>
+                <li data-i18n="ro.342">
                   Checklist tiap barang dan perbandingan jumlah dipinjam dengan
                   dikembalikan.
                 </li>
-                <li>
+                <li data-i18n="ro.346">
                   Kondisi baik, rusak, hilang, atau belum dikembalikan;
                   mendukung pengembalian sebagian.
                 </li>
-                <li>Kompensasi barang rusak atau hilang.</li>
-                <li>
+                <li data-i18n="ro.350">Kompensasi barang rusak atau hilang.</li>
+                <li data-i18n="ro.354">
                   Denda keterlambatan otomatis berdasarkan tanggal dan waktu
                   pengembalian.
                 </li>
-                <li>Denda masuk ke tagihan akhir dan kwitansi terbaru.</li>
+                <li data-i18n="ro.358">Denda masuk ke tagihan akhir dan kwitansi terbaru.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">06</span>
-              <h3>Payment &amp; receipts</h3>
+              <h3 data-i18n="ro.372">Payment &amp; receipts</h3>
               <ul>
-                <li>
+                <li data-i18n="ro.378">
                   Pembayaran tunai dan transfer bank yang dikonfirmasi manual.
                 </li>
-                <li>
+                <li data-i18n="ro.382">
                   Uang muka, pelunasan, dan deposit, dengan status pembayaran.
                 </li>
-                <li>
+                <li data-i18n="ro.386">
                   Kwitansi otomatis: pelanggan, nomor transaksi, barang, durasi,
                   biaya, deposit, denda, dan total.
                 </li>
-                <li>
+                <li data-i18n="ro.390">
                   Kwitansi dapat dicetak, dikirim via WhatsApp, dan diperbarui
                   setelah pengembalian.
                 </li>
@@ -1140,44 +1212,44 @@
             </article>
             <article class="card">
               <span class="number">07</span>
-              <h3>Finance &amp; accounting</h3>
+              <h3 data-i18n="ro.404">Finance &amp; accounting</h3>
               <ul>
-                <li>
+                <li data-i18n="ro.410">
                   Pemasukan dan pengeluaran, pendapatan sewa dan penjualan.
                 </li>
-                <li>
+                <li data-i18n="ro.414">
                   Biaya operasional: gaji, transportasi, perawatan, listrik,
                   sewa tempat, dan lainnya.
                 </li>
-                <li>Pembelian peralatan sebagai aset.</li>
-                <li>Laba kotor, laba bersih, arus kas, dan laba rugi.</li>
-                <li>Rekap harian, bulanan, dan tahunan.</li>
+                <li data-i18n="ro.418">Pembelian peralatan sebagai aset.</li>
+                <li data-i18n="ro.422">Laba kotor, laba bersih, arus kas, dan laba rugi.</li>
+                <li data-i18n="ro.426">Rekap harian, bulanan, dan tahunan.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">08</span>
-              <h3>Dashboard &amp; charts</h3>
+              <h3 data-i18n="ro.440">Dashboard &amp; charts</h3>
               <ul>
-                <li>Ringkasan transaksi, pendapatan, dan pengeluaran.</li>
-                <li>
+                <li data-i18n="ro.446">Ringkasan transaksi, pendapatan, dan pengeluaran.</li>
+                <li data-i18n="ro.450">
                   Alat tersedia dan sedang disewa, serta pengembalian tertunda.
                 </li>
-                <li>Alat dan paket paling diminati.</li>
-                <li>
+                <li data-i18n="ro.454">Alat dan paket paling diminati.</li>
+                <li data-i18n="ro.458">
                   Grafik transaksi, pendapatan, keuntungan, dan performa bisnis.
                 </li>
               </ul>
             </article>
             <article class="card">
               <span class="number">09</span>
-              <h3>Customers, staff &amp; access</h3>
+              <h3 data-i18n="ro.472">Customers, staff &amp; access</h3>
               <ul>
-                <li>Data pelanggan dan riwayat penyewaan.</li>
-                <li>Data karyawan dan pembagian tugas.</li>
-                <li>
+                <li data-i18n="ro.478">Data pelanggan dan riwayat penyewaan.</li>
+                <li data-i18n="ro.482">Data karyawan dan pembagian tugas.</li>
+                <li data-i18n="ro.486">
                   Hak akses: admin, kasir, petugas inventaris, dan keuangan.
                 </li>
-                <li>Pencatatan aktivitas pengguna.</li>
+                <li data-i18n="ro.490">Pencatatan aktivitas pengguna.</li>
               </ul>
             </article>
           </div>
@@ -1185,142 +1257,142 @@
 
         <section class="section" id="rental-workflow">
           <div class="section-head">
-            <span class="kicker">03 / Technical highlight</span>
-            <h2>Rental workflow</h2>
+            <span class="kicker" data-i18n="ro.506">03 / Technical highlight</span>
+            <h2 data-i18n="ro.510">Rental workflow</h2>
           </div>
           <div class="flow-list">
             <div class="flow-item">
-              <strong>Choose items or package</strong>Pelanggan memilih beberapa
-              barang, menentukan jumlah dan durasi.
+              <strong data-i18n="ro.520">Choose items or package</strong><span data-i18n="ro.522">Pelanggan memilih beberapa
+              barang, menentukan jumlah dan durasi.</span>
             </div>
             <div class="flow-item">
-              <strong>Inventory check</strong>Sistem mengecek ketersediaan
-              berdasarkan tanggal sewa.
+              <strong data-i18n="ro.528">Inventory check</strong><span data-i18n="ro.530">Sistem mengecek ketersediaan
+              berdasarkan tanggal sewa.</span>
             </div>
             <div class="flow-item">
-              <strong>Customer details</strong>Nama, nomor WhatsApp, alamat,
-              tanggal sewa, dan metode pengambilan.
+              <strong data-i18n="ro.536">Customer details</strong><span data-i18n="ro.538">Nama, nomor WhatsApp, alamat,
+              tanggal sewa, dan metode pengambilan.</span>
             </div>
             <div class="flow-item">
-              <strong>Transaction confirmation</strong>Admin memeriksa dan
-              mengonfirmasi pesanan.
+              <strong data-i18n="ro.544">Transaction confirmation</strong><span data-i18n="ro.546">Admin memeriksa dan
+              mengonfirmasi pesanan.</span>
             </div>
             <div class="flow-item">
-              <strong>Payment &amp; receipt</strong>Pembayaran tunai atau
-              transfer di tempat, lalu kwitansi diterbitkan.
+              <strong data-i18n="ro.552">Payment &amp; receipt</strong><span data-i18n="ro.554">Pembayaran tunai atau
+              transfer di tempat, lalu kwitansi diterbitkan.</span>
             </div>
             <div class="flow-item">
-              <strong>Items out</strong>Status inventaris berubah menjadi sedang
-              disewa.
+              <strong data-i18n="ro.560">Items out</strong><span data-i18n="ro.562">Status inventaris berubah menjadi sedang
+              disewa.</span>
             </div>
             <div class="flow-item">
-              <strong>Item return</strong>Admin melakukan checklist jumlah dan
-              kondisi setiap barang.
+              <strong data-i18n="ro.568">Item return</strong><span data-i18n="ro.570">Admin melakukan checklist jumlah dan
+              kondisi setiap barang.</span>
             </div>
             <div class="flow-item">
-              <strong>Additional charges</strong>Sistem menghitung denda
-              keterlambatan, kerusakan, atau kehilangan.
+              <strong data-i18n="ro.576">Additional charges</strong><span data-i18n="ro.578">Sistem menghitung denda
+              keterlambatan, kerusakan, atau kehilangan.</span>
             </div>
             <div class="flow-item">
-              <strong>Completion</strong>Pelunasan biaya tambahan, pembaruan
-              kwitansi, dan pembaruan inventaris.
+              <strong data-i18n="ro.584">Completion</strong><span data-i18n="ro.586">Pelunasan biaya tambahan, pembaruan
+              kwitansi, dan pembaruan inventaris.</span>
             </div>
           </div>
         </section>
 
         <section class="section" id="finance-workflow">
           <div class="section-head">
-            <span class="kicker">04 / Bookkeeping</span>
-            <h2>Financial management flow</h2>
+            <span class="kicker" data-i18n="ro.598">04 / Bookkeeping</span>
+            <h2 data-i18n="ro.602">Financial management flow</h2>
           </div>
           <div class="flow-list">
             <div class="flow-item">
-              <strong>Record revenue</strong>Setiap transaksi penyewaan dan
-              penjualan masuk sebagai catatan pendapatan.
+              <strong data-i18n="ro.612">Record revenue</strong><span data-i18n="ro.614">Setiap transaksi penyewaan dan
+              penjualan masuk sebagai catatan pendapatan.</span>
             </div>
             <div class="flow-item">
-              <strong>Record expenses</strong>Pengeluaran operasional dan
-              pembelian aset dicatat berdasarkan kategori.
+              <strong data-i18n="ro.620">Record expenses</strong><span data-i18n="ro.622">Pengeluaran operasional dan
+              pembelian aset dicatat berdasarkan kategori.</span>
             </div>
             <div class="flow-item">
-              <strong>Separate deposits</strong>Deposit pelanggan dicatat
-              terpisah dari pendapatan yang sudah menjadi hak usaha.
+              <strong data-i18n="ro.628">Separate deposits</strong><span data-i18n="ro.630">Deposit pelanggan dicatat
+              terpisah dari pendapatan yang sudah menjadi hak usaha.</span>
             </div>
             <div class="flow-item">
-              <strong>Group figures</strong>Sistem mengelompokkan pendapatan,
-              biaya, dan pengeluaran.
+              <strong data-i18n="ro.636">Group figures</strong><span data-i18n="ro.638">Sistem mengelompokkan pendapatan,
+              biaya, dan pengeluaran.</span>
             </div>
             <div class="flow-item">
-              <strong>Generate reports</strong>Laporan laba kotor, laba bersih,
-              dan arus kas.
+              <strong data-i18n="ro.644">Generate reports</strong><span data-i18n="ro.646">Laporan laba kotor, laba bersih,
+              dan arus kas.</span>
             </div>
             <div class="flow-item">
-              <strong>Visualize by period</strong>Data ditampilkan dalam grafik
-              dan laporan berdasarkan periode.
+              <strong data-i18n="ro.652">Visualize by period</strong><span data-i18n="ro.654">Data ditampilkan dalam grafik
+              dan laporan berdasarkan periode.</span>
             </div>
           </div>
         </section>
 
         <section class="section" id="business-rules">
           <div class="section-head">
-            <span class="kicker">05 / Rules</span>
-            <h2>Key business rules</h2>
+            <span class="kicker" data-i18n="ro.666">05 / Rules</span>
+            <h2 data-i18n="ro.670">Key business rules</h2>
           </div>
           <div class="role-grid">
             <article class="card">
               <span class="number">01</span>
-              <h3>Multi-item transactions</h3>
-              <p>
+              <h3 data-i18n="ro.684">Multi-item transactions</h3>
+              <p data-i18n="ro.688">
                 Satu transaksi dapat berisi banyak barang dan beberapa paket
                 sekaligus.
               </p>
             </article>
             <article class="card">
               <span class="number">02</span>
-              <h3>Date-based stock</h3>
-              <p>
+              <h3 data-i18n="ro.700">Date-based stock</h3>
+              <p data-i18n="ro.704">
                 Stok dihitung berdasarkan tanggal penyewaan, bukan hanya jumlah
                 barang yang sedang keluar.
               </p>
             </article>
             <article class="card">
               <span class="number">03</span>
-              <h3>No overbooking</h3>
-              <p>
+              <h3 data-i18n="ro.716">No overbooking</h3>
+              <p data-i18n="ro.720">
                 Barang yang sudah dipesan untuk periode tertentu tidak dapat
                 dipesan lagi jika stok tidak cukup.
               </p>
             </article>
             <article class="card">
               <span class="number">04</span>
-              <h3>Checklist returns</h3>
-              <p>Pengembalian barang dilakukan melalui checklist.</p>
+              <h3 data-i18n="ro.732">Checklist returns</h3>
+              <p data-i18n="ro.736">Pengembalian barang dilakukan melalui checklist.</p>
             </article>
             <article class="card">
               <span class="number">05</span>
-              <h3>Damaged &amp; lost items</h3>
-              <p>
+              <h3 data-i18n="ro.748">Damaged &amp; lost items</h3>
+              <p data-i18n="ro.752">
                 Barang rusak atau hilang tidak otomatis kembali menjadi stok
                 tersedia.
               </p>
             </article>
             <article class="card">
               <span class="number">06</span>
-              <h3>Final bill</h3>
-              <p>Denda dan kompensasi masuk ke tagihan akhir.</p>
+              <h3 data-i18n="ro.764">Final bill</h3>
+              <p data-i18n="ro.768">Denda dan kompensasi masuk ke tagihan akhir.</p>
             </article>
             <article class="card">
               <span class="number">07</span>
-              <h3>Receipt history</h3>
-              <p>
+              <h3 data-i18n="ro.780">Receipt history</h3>
+              <p data-i18n="ro.784">
                 Kwitansi dapat diperbarui tanpa menghilangkan riwayat transaksi
                 sebelumnya.
               </p>
             </article>
             <article class="card">
               <span class="number">08</span>
-              <h3>One unified system</h3>
-              <p>
+              <h3 data-i18n="ro.796">One unified system</h3>
+              <p data-i18n="ro.800">
                 Transaksi online dan offline tercatat dalam satu sistem
                 inventaris dan keuangan.
               </p>
@@ -1328,7 +1400,7 @@
           </div>
         </section>
 
-        <section class="section" id="technology">
+        <!-- <section class="section" id="technology">
           <div class="section-head">
             <span class="kicker">06 / Implementation</span>
             <h2>Technology stack</h2>
@@ -1337,12 +1409,12 @@
             TODO: tambahkan backend framework, frontend, CSS framework, library
             chart, dan database setelah dikonfirmasi, lalu hapus catatan ini.
           </div>
-        </section>
+        </section> -->
 
         <section class="section" id="gallery">
           <div class="section-head">
-            <span class="kicker">07 / Screenshots</span>
-            <h2>Project gallery</h2>
+            <span class="kicker" data-i18n="ro.816">06 / Screenshots</span>
+            <h2 data-i18n="detail.gallery">Project gallery</h2>
           </div>
           <div class="gallery">
             <figure class="shot">
@@ -1357,12 +1429,12 @@
                   alt="Catalog"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Homepage</strong
-                ><span>Katalog alat dan paket bundling.</span>
+                <strong data-i18n="aria.homepage">Homepage</strong
+                ><span data-i18n="ro.846">Katalog alat dan paket bundling.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1377,12 +1449,12 @@
                   alt="Catalog"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Catalog</strong
-                ><span>Katalog alat dan paket bundling.</span>
+                <strong data-i18n="ro.868">Catalog</strong
+                ><span data-i18n="ro.872">Katalog alat dan paket bundling.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1397,12 +1469,12 @@
                   alt="Package Detail"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Package Detail</strong
-                ><span>Isi paket, harga, dan durasi.</span>
+                <strong data-i18n="ro.894">Package Detail</strong
+                ><span data-i18n="ro.898">Isi paket, harga, dan durasi.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1417,12 +1489,12 @@
                   alt="Booking &amp; Availability"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Booking &amp; Availability</strong
-                ><span>Pengecekan ketersediaan berdasarkan tanggal.</span>
+                <strong data-i18n="ro.920">Booking &amp; Availability</strong
+                ><span data-i18n="ro.924">Pengecekan ketersediaan berdasarkan tanggal.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1437,12 +1509,12 @@
                   alt="Rental Cart"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Rental Cart</strong
-                ><span>Ringkasan transaksi, pendapatan, dan grafik.</span>
+                <strong data-i18n="ro.946">Rental Cart</strong
+                ><span data-i18n="ro.950">Ringkasan transaksi, pendapatan, dan grafik.</span>
               </figcaption>
             </figure>
 
@@ -1458,12 +1530,12 @@
                   alt="Rental Paket"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Rental Paket</strong
-                ><span>Daftar Paket penyewaan produk.</span>
+                <strong data-i18n="ro.972">Rental Paket</strong
+                ><span data-i18n="ro.976">Daftar Paket penyewaan produk.</span>
               </figcaption>
             </figure>
 
@@ -1471,7 +1543,7 @@
               <button
                 class="shot-open image-open"
                 type="button"
-                data-full="porto/rental_cart.png"
+                data-full="porto/rental_dashboard.png"
                 aria-label="View Admin Dashboard"
               >
                 <img
@@ -1479,12 +1551,12 @@
                   alt="Admin Dashboard"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Admin Dashboard</strong
-                ><span>Ringkasan transaksi, pendapatan, dan grafik.</span>
+                <strong data-i18n="ro.998">Admin Dashboard</strong
+                ><span data-i18n="ro.1002">Ringkasan transaksi, pendapatan, dan grafik.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1499,12 +1571,12 @@
                   alt="Rental Transactions"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Rental Transactions</strong
-                ><span>Daftar transaksi dan status penyewaan.</span>
+                <strong data-i18n="ro.1024">Rental Transactions</strong
+                ><span data-i18n="ro.1028">Daftar transaksi dan status penyewaan.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1519,12 +1591,12 @@
                   alt="Rental Transactions"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Rental Transactions</strong
-                ><span>Daftar transaksi dan status penyewaan.</span>
+                <strong data-i18n="ro.1050">Rental Transactions</strong
+                ><span data-i18n="ro.1054">Daftar transaksi dan status penyewaan.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1539,12 +1611,12 @@
                   alt="Inventory"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Inventory</strong
-                ><span>Status stok dan riwayat keluar masuk barang.</span>
+                <strong data-i18n="ro.1076">Inventory</strong
+                ><span data-i18n="ro.1080">Status stok dan riwayat keluar masuk barang.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1559,12 +1631,12 @@
                   alt="Return Checklist"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Return Checklist</strong
-                ><span>Checklist kondisi dan jumlah barang.</span>
+                <strong data-i18n="ro.1102">Return Checklist</strong
+                ><span data-i18n="ro.1106">Checklist kondisi dan jumlah barang.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1579,12 +1651,12 @@
                   alt="Receipt"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Receipt</strong
-                ><span>Kwitansi dengan denda dan biaya tambahan.</span>
+                <strong data-i18n="ro.1128">Receipt</strong
+                ><span data-i18n="ro.1132">Kwitansi dengan denda dan biaya tambahan.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1599,12 +1671,12 @@
                   alt="Financial Report"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Financial Report</strong
-                ><span>Arus kas, laba rugi, dan rekap periode.</span>
+                <strong data-i18n="ro.1154">Financial Report</strong
+                ><span data-i18n="ro.1158">Arus kas, laba rugi, dan rekap periode.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1619,12 +1691,12 @@
                   alt="Akuntansi &amp; Kas"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
 
               <figcaption>
-                <strong>Akuntansi &amp; Kas</strong
-                ><span>nota, pemasukan, dan pengeluaran.</span>
+                <strong data-i18n="ro.1180">Akuntansi &amp; Kas</strong
+                ><span data-i18n="ro.1184">nota, pemasukan, dan pengeluaran.</span>
               </figcaption>
             </figure>
           </div>
@@ -1632,35 +1704,35 @@
 
         <section class="section" id="outcome">
           <div class="section-head">
-            <span class="kicker">08 / Result</span>
-            <h2>Project outcome</h2>
+            <span class="kicker" data-i18n="ro.1200">07 / Result</span>
+            <h2 data-i18n="ro.1204">Project outcome</h2>
           </div>
           <div class="prose">
-            <p class="lead">
+            <p class="lead" data-i18n="ro.1212">
               Satu platform terintegrasi yang mengelola seluruh siklus bisnis
               penyewaan alat outdoor.
             </p>
-            <p>
+            <p data-i18n="ro.1216">
               Mulai dari pemesanan, pengecekan stok, transaksi, pembayaran,
               pengembalian, hingga pembukuan dan analisis keuntungan bisnis.
             </p>
           </div>
         </section>
 
-        <nav class="pager" aria-label="Other portfolio projects">
+        <nav class="pager" aria-label="Other portfolio projects" data-i18n-aria="detail.pageraria">
           <a href="detail-tokopoto.html"
-            ><small>← Previous project</small><strong>Tokopoto</strong></a
+            ><small data-i18n="detail.prev">← Previous project</small><strong>Tokopoto</strong></a
           >
           <a href="detail-tictax.html" style="text-align: right"
-            ><small>Next project →</small><strong>Tictax</strong></a
+            ><small data-i18n="detail.next">Next project →</small><strong>Tictax</strong></a
           >
         </nav>
       </main>
-      <dialog class="lightbox" id="imageLightbox" aria-label="Image preview">
+      <dialog class="lightbox" id="imageLightbox" aria-label="Image preview" data-i18n-aria="detail.preview">
         <button
           class="lightbox-close"
           type="button"
-          aria-label="Close image preview"
+          aria-label="Close image preview" data-i18n-aria="detail.close"
         >
           ×
         </button>
@@ -1668,7 +1740,7 @@
         <p class="lightbox-caption" id="lightboxCaption"></p>
       </dialog>
       <footer>
-        © <span id="year">2026</span> Nur Akhmad Rahmanto · Portfolio
+        © <span id="year">2026</span> <span data-i18n="detail.portfolio">Nur Akhmad Rahmanto · Portfolio</span>
       </footer>
     </div>
     <script>
@@ -1696,10 +1768,12 @@
           previewImage.src = button.dataset.full;
           previewImage.alt = image.alt;
           previewCaption.textContent =
-            button
-              .closest("figure")
-              ?.querySelector("figcaption")
-              ?.textContent?.trim() || image.alt;
+            Array.from(
+              button.closest("figure")?.querySelector("figcaption")?.children || [],
+              (el) => el.textContent.trim(),
+            ).join(" — ") ||
+            button.closest("figure")?.querySelector("figcaption")?.textContent.trim() ||
+            image.alt;
           lightbox.showModal();
           closeButton.focus();
         });
@@ -1719,5 +1793,7 @@
         if (event.key === "Escape") closePreview();
       });
     </script>
+    <script src="lang.js"></script>
+    <script src="detail.js"></script>
   </body>
 </html>

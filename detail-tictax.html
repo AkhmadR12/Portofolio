@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="id" data-page="tx">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,6 +15,14 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") || "dark";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
     <style>
       :root {
         color-scheme: light dark;
@@ -737,6 +745,247 @@
       footer {
         border-top: 1px solid var(--line);
       }
+
+      /* MODE TERANG (warna sama dengan index.html) */
+      :root {
+        --img-bg: #0b0b0b;
+        --on-accent: #171512;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --bg: #f7f5f0;
+        --surface: #ffffff;
+        --soft: #ece8df;
+        --text: #1c1a17;
+        --muted: #57534c;
+        --line: #ddd8cd;
+        --accent: #76592a;
+        --accent-strong: #5f4720;
+        --accent-soft: #f0e9da;
+        --img-bg: #ece8df;
+        --on-accent: #ffffff;
+      }
+      .btn-primary,
+      .btn-primary:hover {
+        color: var(--on-accent);
+      }
+      .cover-open,
+      .shot-open,
+      .cover-open img,
+      .shot-open img,
+      .placeholder {
+        background: var(--img-bg);
+      }
+      html[lang="id"] .image-open.image-failed:after {
+        content: "Gambar tidak ditemukan — periksa lokasi file";
+      }
+
+      /* TOMBOL BAHASA & TEMA */
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .toggles {
+        display: flex;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .toggle {
+        height: 34px;
+        min-width: 40px;
+        padding: 0 10px;
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .toggle:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      @media (max-width: 760px) {
+        .container {
+          width: min(100% - 36px, var(--max));
+        }
+        .gallery {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 14px;
+        }
+        .section {
+          margin-top: 68px;
+        }
+        .shot figcaption {
+          padding: 12px;
+        }
+        .shot figcaption strong {
+          font-size: 0.9rem;
+        }
+        .shot figcaption span {
+          font-size: 0.8rem;
+        }
+      }
+      @media (max-width: 520px) {
+        .container {
+          width: min(100% - 28px, var(--max));
+        }
+        .hero {
+          padding-top: 36px;
+        }
+        h1 {
+          font-size: clamp(2.35rem, 12vw, 3.6rem);
+        }
+        .section {
+          margin-top: 62px;
+        }
+        .gallery {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .facts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .stack-row {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .project-end {
+          padding: 21px;
+        }
+        .lightbox {
+          width: 100vw;
+          max-height: 100dvh;
+          padding: 58px 10px 14px;
+          border-left: 0;
+          border-right: 0;
+        }
+        .lightbox img {
+          max-height: calc(100dvh - 110px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+
+      /* Komponen tambahan halaman lain, mengikuti gaya Tictax */
+      .stat-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 22px;
+      }
+      .stat-box {
+        padding: 17px 19px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        background: var(--surface);
+      }
+      .stat-box strong {
+        display: block;
+        font:
+          800 1.05rem Manrope,
+          sans-serif;
+      }
+      .stat-box span {
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+      .flow-list {
+        display: grid;
+        gap: 12px;
+        counter-reset: flow;
+      }
+      .flow-item {
+        position: relative;
+        padding: 17px 18px 17px 62px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        background: var(--surface);
+        color: var(--muted);
+      }
+      .flow-item:before {
+        counter-increment: flow;
+        content: counter(flow, decimal-leading-zero);
+        position: absolute;
+        left: 17px;
+        top: 17px;
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 2px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 0.72rem;
+        font-weight: 800;
+      }
+      .flow-item strong {
+        display: block;
+        color: var(--text);
+        margin-bottom: 3px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        background: var(--surface);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+      }
+      th,
+      td {
+        padding: 12px 18px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: var(--soft);
+        color: var(--accent);
+        font:
+          800 0.76rem Manrope,
+          sans-serif;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      td:first-child {
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      td:last-child {
+        color: var(--muted);
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      .card ul strong,
+      .note strong {
+        color: var(--text);
+      }
+      .placeholder {
+        background: #0b0b0b;
+      }
+      @media (max-width: 760px) {
+        .stat-strip {
+          grid-template-columns: 1fr;
+        }
+        .workflow[style] {
+          grid-template-columns: 1fr !important;
+        }
+      }
       @media (max-width: 760px) {
         .container {
           width: min(100% - 36px, var(--max));
@@ -809,18 +1058,22 @@
   </head>
   <body>
     <div class="container">
-      <nav class="topbar" aria-label="Main navigation">
-        <a class="back" href="index.html#projects">← Back to all projects</a>
+      <nav class="topbar" aria-label="Main navigation" data-i18n-aria="detail.navaria">
+        <a class="back" href="index.html#projects" data-i18n="detail.back">← Back to all projects</a>
+        <div class="toggles">
+          <button type="button" class="toggle" id="langToggle">EN</button>
+          <button type="button" class="toggle" id="themeToggle">☀️</button>
+        </div>
       </nav>
       <main>
         <!-- HERO: ganti judul, ringkasan, cover, dan tautan untuk setiap project. -->
         <header class="hero">
-          <span class="eyebrow">Selected Work · Online Ticketing</span>
-          <h1>Tictax — Online Ticketing Platform</h1>
-          <p class="subtitle">
+          <span class="eyebrow" data-i18n="tx.eyebrow">Selected Work · Online Ticketing</span>
+          <h1 data-i18n="tx.h1">Tictax — Online Ticketing Platform</h1>
+          <p class="subtitle" data-i18n="tx.subtitle">
             A full-stack event ticketing and management system.
           </p>
-          <p class="hero-desc">
+          <p class="hero-desc" data-i18n="tx.herodesc">
             Tictax helps customers discover events and purchase tickets online,
             while providing administrators and event organizers with tools to
             manage events, transactions, notifications, and ticket validation.
@@ -830,8 +1083,7 @@
               class="btn btn-primary"
               href="https://tictax.id/"
               target="_blank"
-              rel="noopener noreferrer"
-              >Visit live website ↗</a
+              rel="noopener noreferrer" data-i18n="detail.visit">Visit live website ↗</a
             >
           </div>
           <figure class="cover">
@@ -839,7 +1091,7 @@
               class="cover-open image-open"
               type="button"
               data-full="porto/tictak.png"
-              aria-label="View Tictax cover image"
+              aria-label="View Tictax cover image" data-i18n-aria="tx.coveraria"
             >
               <img
                 src="porto/tictak.png"
@@ -847,15 +1099,15 @@
                 loading="eager"
                 decoding="async"
               />
-              <span class="zoom-hint">View image ↗</span>
+              <span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
             </button>
-            <figcaption class="cover-caption">
+            <figcaption class="cover-caption" data-i18n="tx.covercap">
               Tictax — online ticketing platform
             </figcaption>
           </figure>
           <dl class="facts">
             <div class="fact">
-              <dt>My role</dt>
+              <dt data-i18n="detail.myrole">My role</dt>
               <dd>Full Stack Web Developer</dd>
             </div>
             <div class="fact">
@@ -863,12 +1115,12 @@
               <dd>Laravel 10</dd>
             </div>
             <div class="fact">
-              <dt>Payment</dt>
+              <dt data-i18n="tx.payment">Payment</dt>
               <dd>Midtrans</dd>
             </div>
             <div class="fact">
-              <dt>Deployment</dt>
-              <dd>Live / Production</dd>
+              <dt data-i18n="tx.deploy">Deployment</dt>
+              <dd data-i18n="tx.live">Live / Production</dd>
             </div>
           </dl>
         </header>
@@ -876,24 +1128,24 @@
         <!-- OVERVIEW -->
         <section class="section" id="overview">
           <div class="section-head">
-            <span class="kicker">01 / Overview</span>
-            <h2>About the project</h2>
+            <span class="kicker" data-i18n="detail.overview">01 / Overview</span>
+            <h2 data-i18n="detail.about">About the project</h2>
           </div>
           <div class="prose">
-            <p class="lead">
+            <p class="lead" data-i18n="tx.lead">
               Tictax is a web-based ticketing platform for events such as
               concerts, running events, and other public activities. Customers
               can browse event information and purchase tickets without having
               to create an account first.
             </p>
-            <p>
+            <p data-i18n="tx.about1">
               The platform also provides an administrative environment for
               managing event data, promotional codes, transactions, ticket
               records, and users. Its payment flow is integrated with Midtrans,
               while email notifications keep customers informed about payment
               instructions and successful payments.
             </p>
-            <p>
+            <p data-i18n="tx.about2">
               The application separates access for administrators, event
               organizers, and customers so that each role can use the parts of
               the platform relevant to them.
@@ -904,10 +1156,10 @@
         <!-- MY ROLE: pisahkan kontribusi developer dari daftar kemampuan produk. -->
         <section class="section" id="role">
           <div class="section-head">
-            <span class="kicker">02 / Contribution</span>
-            <h2>My role & responsibilities</h2>
+            <span class="kicker" data-i18n="detail.contribution">02 / Contribution</span>
+            <h2 data-i18n="detail.responsibilities">My role & responsibilities</h2>
           </div>
-          <p class="prose">
+          <p class="prose" data-i18n="tx.roleintro">
             I worked on the full-stack development of Tictax, covering the
             customer-facing ticket-purchasing experience and the administrative
             features used to operate the platform.
@@ -915,32 +1167,32 @@
           <div class="role-grid" style="margin-top: 18px">
             <article class="card">
               <span class="number">01</span>
-              <h3>Application development</h3>
-              <p>
+              <h3 data-i18n="tx.r1">Application development</h3>
+              <p data-i18n="tx.r1d">
                 Developed the public website, ticket-purchasing flow, and
                 administrative interfaces.
               </p>
             </article>
             <article class="card">
               <span class="number">02</span>
-              <h3>Business logic</h3>
-              <p>
+              <h3 data-i18n="tx.r2">Business logic</h3>
+              <p data-i18n="tx.r2d">
                 Implemented event, transaction, ticket, promotional-code, and
                 user-management logic.
               </p>
             </article>
             <article class="card">
               <span class="number">03</span>
-              <h3>Third-party integration</h3>
-              <p>
+              <h3 data-i18n="tx.r3">Third-party integration</h3>
+              <p data-i18n="tx.r3d">
                 Integrated Midtrans payment processing and email notifications
                 for the purchasing flow.
               </p>
             </article>
             <article class="card">
               <span class="number">04</span>
-              <h3>Access & operations</h3>
-              <p>
+              <h3 data-i18n="tx.r4">Access & operations</h3>
+              <p data-i18n="tx.r4d">
                 Implemented role-based access and tools for transaction
                 monitoring and ticket validation.
               </p>
@@ -951,76 +1203,76 @@
         <!-- FEATURES: kelompokkan fitur berdasarkan modul; hindari satu daftar panjang. -->
         <section class="section" id="features">
           <div class="section-head">
-            <span class="kicker">03 / Product capabilities</span>
-            <h2>Key features</h2>
+            <span class="kicker" data-i18n="detail.capabilities">03 / Product capabilities</span>
+            <h2 data-i18n="detail.features">Key features</h2>
           </div>
           <div class="feature-grid">
             <article class="card">
               <span class="number">01</span>
-              <h3>Event discovery & information</h3>
+              <h3 data-i18n="tx.f1">Event discovery & information</h3>
               <ul>
-                <li>Homepage event carousel.</li>
-                <li>Event listings and category sections.</li>
-                <li>Event detail, facilities, and terms & conditions pages.</li>
-                <li>Different layouts to present event collections.</li>
+                <li data-i18n="tx.f1a">Homepage event carousel.</li>
+                <li data-i18n="tx.f1b">Event listings and category sections.</li>
+                <li data-i18n="tx.f1c">Event detail, facilities, and terms & conditions pages.</li>
+                <li data-i18n="tx.f1d">Different layouts to present event collections.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">02</span>
-              <h3>Ticket purchasing & checkout</h3>
+              <h3 data-i18n="tx.f2">Ticket purchasing & checkout</h3>
               <ul>
-                <li>Ticket purchase without mandatory customer login.</li>
-                <li>Ticket selection and purchaser information form.</li>
-                <li>Email address collection during checkout.</li>
-                <li>Order creation before payment.</li>
+                <li data-i18n="tx.f2a">Ticket purchase without mandatory customer login.</li>
+                <li data-i18n="tx.f2b">Ticket selection and purchaser information form.</li>
+                <li data-i18n="tx.f2c">Email address collection during checkout.</li>
+                <li data-i18n="tx.f2d">Order creation before payment.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">03</span>
-              <h3>Payment & transaction management</h3>
+              <h3 data-i18n="tx.f3">Payment & transaction management</h3>
               <ul>
-                <li>Midtrans payment gateway integration.</li>
-                <li>Pending payment and paid transaction statuses.</li>
-                <li>Automatic status update after payment confirmation.</li>
-                <li>Transaction listing and monitoring.</li>
+                <li data-i18n="tx.f3a">Midtrans payment gateway integration.</li>
+                <li data-i18n="tx.f3b">Pending payment and paid transaction statuses.</li>
+                <li data-i18n="tx.f3c">Automatic status update after payment confirmation.</li>
+                <li data-i18n="tx.f3d">Transaction listing and monitoring.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">04</span>
-              <h3>Email notification management</h3>
+              <h3 data-i18n="tx.f4">Email notification management</h3>
               <ul>
-                <li>Payment instruction email after order creation.</li>
-                <li>
+                <li data-i18n="tx.f4a">Payment instruction email after order creation.</li>
+                <li data-i18n="tx.f4b">
                   Payment confirmation and e-ticket email after successful
                   payment.
                 </li>
-                <li>Email delivery status: not sent and successfully sent.</li>
-                <li>Individual and bulk resend options with filters.</li>
+                <li data-i18n="tx.f4c">Email delivery status: not sent and successfully sent.</li>
+                <li data-i18n="tx.f4d">Individual and bulk resend options with filters.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">05</span>
-              <h3>Ticket validation</h3>
+              <h3 data-i18n="tx.f5">Ticket validation</h3>
               <ul>
-                <li>Ticket checking through scanner or ticket code.</li>
-                <li>Ticket record and usage-status verification.</li>
-                <li>
+                <li data-i18n="tx.f5a">Ticket checking through scanner or ticket code.</li>
+                <li data-i18n="tx.f5b">Ticket record and usage-status verification.</li>
+                <li data-i18n="tx.f5c">
                   Purchaser information displayed after a ticket is checked.
                 </li>
-                <li>Ticket validation for event entry operations.</li>
+                <li data-i18n="tx.f5d">Ticket validation for event entry operations.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">06</span>
-              <h3>Dashboard & platform management</h3>
+              <h3 data-i18n="tx.f6">Dashboard & platform management</h3>
               <ul>
-                <li>
+                <li data-i18n="tx.f6a">
                   Overview of ticket totals, revenue, platform revenue, and
                   users.
                 </li>
-                <li>Event and promotional-code management.</li>
-                <li>Transaction and ticket management.</li>
-                <li>User management and role assignment.</li>
+                <li data-i18n="tx.f6b">Event and promotional-code management.</li>
+                <li data-i18n="tx.f6c">Transaction and ticket management.</li>
+                <li data-i18n="tx.f6d">User management and role assignment.</li>
               </ul>
             </article>
           </div>
@@ -1029,42 +1281,42 @@
         <!-- WORKFLOW: alur lintas modul, bukan mengulang daftar fitur. -->
         <section class="section" id="workflow">
           <div class="section-head">
-            <span class="kicker">04 / How it works</span>
-            <h2>System workflow</h2>
+            <span class="kicker" data-i18n="tx.how">04 / How it works</span>
+            <h2 data-i18n="tx.workflow">System workflow</h2>
           </div>
           <div class="workflow">
             <article class="workflow-panel">
-              <h3>Ticket purchase & payment flow</h3>
+              <h3 data-i18n="tx.w1">Ticket purchase & payment flow</h3>
               <ol>
-                <li>Customer browses events and opens an event detail page.</li>
-                <li>
+                <li data-i18n="tx.w1a">Customer browses events and opens an event detail page.</li>
+                <li data-i18n="tx.w1b">
                   Customer selects a ticket and enters purchaser information.
                 </li>
-                <li>
+                <li data-i18n="tx.w1c">
                   The system creates an order with a pending payment status.
                 </li>
-                <li>
+                <li data-i18n="tx.w1d">
                   The customer receives an email containing payment information.
                 </li>
-                <li>The customer completes payment through Midtrans.</li>
-                <li>
+                <li data-i18n="tx.w1e">The customer completes payment through Midtrans.</li>
+                <li data-i18n="tx.w1f">
                   After payment confirmation, the transaction status changes to
                   paid.
                 </li>
-                <li>
+                <li data-i18n="tx.w1g">
                   The customer receives a payment confirmation and e-ticket by
                   email.
                 </li>
               </ol>
             </article>
             <article class="workflow-panel">
-              <h3>Ticket validation flow</h3>
+              <h3 data-i18n="tx.w2">Ticket validation flow</h3>
               <ol>
-                <li>Organizer opens the ticket validation feature.</li>
-                <li>Organizer scans a ticket or enters its code.</li>
-                <li>The system checks the ticket against its stored record.</li>
-                <li>Relevant ticket and purchaser information is displayed.</li>
-                <li>
+                <li data-i18n="tx.w2a">Organizer opens the ticket validation feature.</li>
+                <li data-i18n="tx.w2b">Organizer scans a ticket or enters its code.</li>
+                <li data-i18n="tx.w2c">The system checks the ticket against its stored record.</li>
+                <li data-i18n="tx.w2d">Relevant ticket and purchaser information is displayed.</li>
+                <li data-i18n="tx.w2e">
                   The ticket's usage status can be checked during event entry.
                 </li>
               </ol>
@@ -1075,10 +1327,10 @@
         <!-- ACCESS CONTROL: section opsional; pertahankan hanya jika project memiliki role/permission. -->
         <section class="section" id="access-control">
           <div class="section-head">
-            <span class="kicker">05 / Authorization</span>
-            <h2>Role-based access control</h2>
+            <span class="kicker" data-i18n="tx.authz">05 / Authorization</span>
+            <h2 data-i18n="tx.rbac">Role-based access control</h2>
           </div>
-          <p class="prose">
+          <p class="prose" data-i18n="tx.rbacintro">
             Tictax separates access into three user roles. Event organizer
             access is scoped to events associated with the organizer, while
             administrators can manage the platform.
@@ -1086,58 +1338,58 @@
           <div class="role-grid" style="margin-top: 18px">
             <article class="card">
               <span class="number">01</span>
-              <h3>Administrator</h3>
-              <p>
+              <h3 data-i18n="tx.admin">Administrator</h3>
+              <p data-i18n="tx.admind">
                 Full access to the administrative panel and platform-wide
                 management.
               </p>
               <ul>
-                <li>Manage events, transactions, tickets, and users.</li>
-                <li>Access platform-wide operational data.</li>
+                <li data-i18n="tx.admina">Manage events, transactions, tickets, and users.</li>
+                <li data-i18n="tx.adminb">Access platform-wide operational data.</li>
               </ul>
             </article>
             <article class="card">
               <span class="number">02</span>
-              <h3>Event organizer</h3>
-              <p>
+              <h3 data-i18n="tx.org">Event organizer</h3>
+              <p data-i18n="tx.orgd">
                 Access is limited to data associated with the organizer's own
                 events.
               </p>
               <ul>
-                <li>View owned events and related transactions.</li>
-                <li>
+                <li data-i18n="tx.orga">View owned events and related transactions.</li>
+                <li data-i18n="tx.orgb">
                   Access tickets and relevant customer records for those events.
                 </li>
               </ul>
             </article>
             <article class="card">
               <span class="number">03</span>
-              <h3>Customer</h3>
-              <p>Uses the public-facing website and purchasing experience.</p>
+              <h3 data-i18n="tx.cust">Customer</h3>
+              <p data-i18n="tx.custd">Uses the public-facing website and purchasing experience.</p>
               <ul>
-                <li>Browse public event information.</li>
-                <li>Purchase tickets without access to the admin panel.</li>
+                <li data-i18n="tx.custa">Browse public event information.</li>
+                <li data-i18n="tx.custb">Purchase tickets without access to the admin panel.</li>
               </ul>
             </article>
           </div>
           <div class="note">
-            <strong>Data access principle:</strong> organizer-owned events are
+            <strong data-i18n="tx.principle">Data access principle:</strong> <span data-i18n="tx.principled">organizer-owned events are
             associated with the organizer's user ID. Related transaction and
             ticket records are accessed through their event relationships. This
             is a conceptual explanation of the access rules, not a database
-            schema diagram.
+            schema diagram.</span>
           </div>
         </section>
 
         <!-- TECH STACK: cantumkan teknologi yang sudah dikonfirmasi saja. -->
         <section class="section" id="technology">
           <div class="section-head">
-            <span class="kicker">06 / Implementation</span>
-            <h2>Technology stack</h2>
+            <span class="kicker" data-i18n="detail.implementation">06 / Implementation</span>
+            <h2 data-i18n="detail.stack">Technology stack</h2>
           </div>
           <div class="stack">
             <div class="stack-row">
-              <h3>Backend framework</h3>
+              <h3 data-i18n="tx.backendfw">Backend framework</h3>
               <ul class="tags">
                 <li>Laravel 10</li>
                 <li>PHP</li>
@@ -1150,18 +1402,18 @@
               </ul>
             </div>
             <div class="stack-row">
-              <h3>Payment integration</h3>
+              <h3 data-i18n="tx.payint">Payment integration</h3>
               <ul class="tags">
                 <li>Midtrans</li>
               </ul>
             </div>
             <div class="stack-row">
-              <h3>Application features</h3>
+              <h3 data-i18n="tx.appfeat">Application features</h3>
               <ul class="tags">
-                <li>Email notifications</li>
-                <li>Ticket validation</li>
-                <li>Excel export</li>
-                <li>Role-based access</li>
+                <li data-i18n="tx.emailnotif">Email notifications</li>
+                <li data-i18n="tx.f5">Ticket validation</li>
+                <li data-i18n="tx.excel">Excel export</li>
+                <li data-i18n="tx.rbactag">Role-based access</li>
               </ul>
             </div>
           </div>
@@ -1174,9 +1426,9 @@
         <!-- GALLERY: ganti placeholder dengan screenshot asli. -->
         <section class="section" id="gallery">
           <div class="section-head">
-            <span class="kicker">07 / Screenshots</span>
-            <h2>Project gallery</h2>
-            <p class="prose">
+            <span class="kicker" data-i18n="detail.screens">07 / Screenshots</span>
+            <h2 data-i18n="detail.gallery">Project gallery</h2>
+            <p class="prose" data-i18n="tx.gallerydesc">
               Selected screens from the platform. Select an image to inspect it
               at full size.
             </p>
@@ -1194,11 +1446,11 @@
                   alt="Tictax homepage screenshot"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
               <figcaption>
-                <strong>Event discovery</strong
-                ><span>Homepage carousel, event listings, and categories.</span>
+                <strong data-i18n="tx.g1">Event discovery</strong
+                ><span data-i18n="tx.g1d">Homepage carousel, event listings, and categories.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1213,12 +1465,11 @@
                   alt="Tictax event detail screenshot"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
               <figcaption>
-                <strong>Event information</strong
-                ><span
-                  >Event description, facilities, and terms & conditions.</span
+                <strong data-i18n="tx.g2">Event information</strong
+                ><span data-i18n="tx.g2d">Event description, facilities, and terms & conditions.</span
                 >
               </figcaption>
             </figure>
@@ -1234,11 +1485,11 @@
                   alt="Tictax ticket checkout screenshot"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
               <figcaption>
-                <strong>Ticket purchasing</strong
-                ><span>Ticket selection and purchaser information form.</span>
+                <strong data-i18n="tx.g3">Ticket purchasing</strong
+                ><span data-i18n="tx.f2b">Ticket selection and purchaser information form.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1253,11 +1504,11 @@
                   alt="Tictax ticket checkout screenshot"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
               <figcaption>
-                <strong>Ticket purchasing</strong
-                ><span>Ticket selection and purchaser information form.</span>
+                <strong data-i18n="tx.g3">Ticket purchasing</strong
+                ><span data-i18n="tx.f2b">Ticket selection and purchaser information form.</span>
               </figcaption>
             </figure>
             <figure class="shot">
@@ -1272,12 +1523,11 @@
                   alt="Tictax admin dashboard screenshot"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
               <figcaption>
-                <strong>Dashboard overview</strong
-                ><span
-                  >Ticket, revenue, platform revenue, and user statistics.</span
+                <strong data-i18n="tx.g4">Dashboard overview</strong
+                ><span data-i18n="tx.g4d">Ticket, revenue, platform revenue, and user statistics.</span
                 >
               </figcaption>
             </figure>
@@ -1293,12 +1543,11 @@
                   alt="Tictax transaction management screenshot"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
               <figcaption>
-                <strong>Transaction operations</strong
-                ><span
-                  >Payment status monitoring and email resend management.</span
+                <strong data-i18n="tx.g5">Transaction operations</strong
+                ><span data-i18n="tx.g5d">Payment status monitoring and email resend management.</span
                 >
               </figcaption>
             </figure>
@@ -1314,12 +1563,11 @@
                   alt="Tictax transaction management screenshot"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
               <figcaption>
-                <strong>Email ticket</strong
-                ><span
-                  >Ticketing Email, Pdf, multiple ticket.</span
+                <strong data-i18n="tx.g6">Email ticket</strong
+                ><span data-i18n="tx.g6d">Ticketing Email, Pdf, multiple ticket.</span
                 >
               </figcaption>
             </figure>
@@ -1335,12 +1583,11 @@
                   alt="Tictax ticket validation screenshot"
                   loading="lazy"
                   decoding="async"
-                /><span class="zoom-hint">View image ↗</span>
+                /><span class="zoom-hint" data-i18n="detail.zoom">View image ↗</span>
               </button>
               <figcaption>
-                <strong>Ticket check-in</strong
-                ><span
-                  >Ticket scanning or code validation and purchaser
+                <strong data-i18n="tx.g7">Ticket check-in</strong
+                ><span data-i18n="tx.g7d">Ticket scanning or code validation and purchaser
                   information.</span
                 >
               </figcaption>
@@ -1350,9 +1597,9 @@
 
         <section class="project-end" id="project-info">
           <div>
-            <span class="kicker">Project information</span>
-            <h2>Explore Tictax</h2>
-            <p>
+            <span class="kicker" data-i18n="detail.info">Project information</span>
+            <h2 data-i18n="tx.endh">Explore Tictax</h2>
+            <p data-i18n="tx.endd">
               Visit the live platform to see its public event discovery and
               ticket-purchasing experience.
             </p>
@@ -1361,24 +1608,23 @@
             class="btn btn-primary"
             href="https://tictax.id/"
             target="_blank"
-            rel="noopener noreferrer"
-            >Open Tictax ↗</a
+            rel="noopener noreferrer" data-i18n="tx.open">Open Tictax ↗</a
           >
         </section>
         <!-- Ubah tautan next project sesuai nama file project berikutnya. -->
-        <nav class="pager" aria-label="Other portfolio projects">
+        <nav class="pager" aria-label="Other portfolio projects" data-i18n-aria="detail.pageraria">
           <a href="index.html#projects"
-            ><small>← Back</small><strong>All projects</strong></a
+            ><small data-i18n="tx.back">← Back</small><strong data-i18n="tx.all">All projects</strong></a
           ><a href="detail-tokopoto.html" style="text-align: right"
-            ><small>Next project →</small><strong>Tokopoto</strong></a
+            ><small data-i18n="detail.next">Next project →</small><strong>Tokopoto</strong></a
           >
         </nav>
       </main>
-      <dialog class="lightbox" id="imageLightbox" aria-label="Image preview">
+      <dialog class="lightbox" id="imageLightbox" aria-label="Image preview" data-i18n-aria="detail.preview">
         <button
           class="lightbox-close"
           type="button"
-          aria-label="Close image preview"
+          aria-label="Close image preview" data-i18n-aria="detail.close"
         >
           ×
         </button>
@@ -1386,7 +1632,7 @@
         <p class="lightbox-caption" id="lightboxCaption"></p>
       </dialog>
       <footer>
-        © <span id="year">2026</span> Nur Akhmad Rahmanto · Portfolio
+        © <span id="year">2026</span> <span data-i18n="detail.portfolio">Nur Akhmad Rahmanto · Portfolio</span>
       </footer>
     </div>
     <script>
@@ -1414,10 +1660,12 @@
           previewImage.src = button.dataset.full;
           previewImage.alt = image.alt;
           previewCaption.textContent =
-            button
-              .closest("figure")
-              ?.querySelector("figcaption")
-              ?.textContent?.trim() || image.alt;
+            Array.from(
+              button.closest("figure")?.querySelector("figcaption")?.children || [],
+              (el) => el.textContent.trim(),
+            ).join(" — ") ||
+            button.closest("figure")?.querySelector("figcaption")?.textContent.trim() ||
+            image.alt;
           lightbox.showModal();
           closeButton.focus();
         });
@@ -1437,5 +1685,7 @@
         if (event.key === "Escape") closePreview();
       });
     </script>
+    <script src="lang.js"></script>
+    <script src="detail.js"></script>
   </body>
 </html>
